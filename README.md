@@ -49,7 +49,7 @@ flowchart LR
    npm run dev
    ```
 5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner: Coming soon: your trip planner**.
-   Click **😄 Tell me a joke**. A joke with **✓ Gemini is connected** means your key works.
+   Click **✨ Give me a quote**. A quote with **✓ Gemini is connected** means your key works.
 
 ### Put it online
 
@@ -69,7 +69,7 @@ From now on, every push to `main` redeploys automatically.
 - [ ] The project is in **your own** GitHub repo, and `.env.local` is **not** in it
 - [ ] Your `.vercel.app` link loads the same page from a phone or another browser
 - [ ] `GOOGLE_GENERATIVE_AI_API_KEY` is set in Vercel → Settings → Environment Variables
-- [ ] **Tell me a joke** works on your live link
+- [ ] **Give me a quote** works on your live link
 - [ ] You posted your live link in the cohort chat
 
 ---
@@ -105,14 +105,14 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page: placeholder, joke button, changelog
+│   ├── page.tsx              # The home page: placeholder, quote button, changelog
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
-│       └── joke/route.ts     # POST /api/joke: asks Gemini for a joke (server only)
+│       └── quote/route.ts    # POST /api/quote: asks Gemini for a quote (server only)
 ├── components/
-│   ├── joke-button.tsx       # "Tell me a joke" button (runs in the browser)
+│   ├── quote-button.tsx      # "Give me a quote" button (runs in the browser)
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
@@ -145,30 +145,30 @@ ai-app-starter/
 
 Two ways to check that your key works, so a problem shows up now and not halfway through M1. Both use the model in `lib/model.ts` (`gemini-3.5-flash-lite`).
 
-**😄 Tell me a joke** (on the home page): the friendly way. The button calls `POST /api/joke` on your own server, which asks Gemini for a short joke about AI or robots. Your browser never sees the key.
+**✨ Give me a quote** (on the home page): the friendly way. The button calls `POST /api/quote` on your own server, which asks Gemini for a short travel quote. Your browser never sees the key.
 
 ```mermaid
 sequenceDiagram
   participant B as 🌐 Browser
-  participant S as 🔒 /api/joke (server)
+  participant S as 🔒 /api/quote (server)
   participant G as ✨ Gemini
-  B->>S: POST /api/joke
-  S->>G: "Tell me a joke" + API key
-  G-->>S: joke
-  S-->>B: { joke }
+  B->>S: POST /api/quote
+  S->>G: "Give me a quote" + API key
+  G-->>S: quote
+  S-->>B: { quote }
 ```
 
 **`/api/health`**: the technical way. Open it in the browser to see a JSON report.
 
 | What you see | Meaning |
 | --- | --- |
-| A joke, or `"ok": true` | Key works 🎉 |
+| A quote, or `"ok": true` | Key works 🎉 |
 | "... is not set" | No key found. Check `.env.local` (then restart `npm run dev`) or Vercel's env variables (then redeploy) |
 | "Gemini rejected the API key" | Key is wrong or was deleted. Paste it again from Google AI Studio |
 | "Gemini doesn't recognise the model" | The model ID in `lib/model.ts` is wrong or retired |
 | "rate limit or quota reached" | Too many calls. Wait a minute |
 
-> Each joke and each visit to `/api/health` is a real (small) Gemini call that counts against your quota, so don't share your link with a crowd until you add limits.
+> Each quote and each visit to `/api/health` is a real (small) Gemini call that counts against your quota, so don't share your link with a crowd until you add limits.
 
 ## Working with AI coding assistants
 

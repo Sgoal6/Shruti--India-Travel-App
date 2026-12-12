@@ -8,11 +8,11 @@ import {
 import { GEMINI_MODEL } from "@/lib/model";
 
 /**
- * POST /api/joke
+ * POST /api/quote
  *
- * Asks Gemini for one short joke about AI or robots: a fun way to check the
- * connection from the landing page. POST, so it only runs when someone
- * clicks the button (never on prefetch or at build time).
+ * Asks Gemini for one short, inspiring quote about travel: a friendly way to
+ * check the connection from the landing page. POST, so it only runs when
+ * someone clicks the button (never on prefetch or at build time).
  */
 export async function POST() {
   if (!hasGeminiKey()) {
@@ -23,11 +23,11 @@ export async function POST() {
     const { text } = await generateText({
       model: google(GEMINI_MODEL),
       system:
-        "You are a friendly comedian. Reply with one short, clean, family-friendly joke about AI or robots. Pick a different angle each time. Two sentences at most. No preamble.",
-      prompt: "Tell me a joke.",
+        "You share quotes. Reply with one short, well-known, inspiring quote about travel or exploring, then \" — \" and who said it. If you're not sure who said it, write \"Unknown\". Pick a different quote each time. No preamble.",
+      prompt: "Give me a quote.",
       maxOutputTokens: 120,
     });
-    return Response.json({ joke: text.trim(), model: GEMINI_MODEL });
+    return Response.json({ quote: text.trim(), model: GEMINI_MODEL });
   } catch (error) {
     return Response.json(
       { error: describeGeminiError(error) },
