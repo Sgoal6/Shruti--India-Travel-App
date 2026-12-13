@@ -1,17 +1,17 @@
 # Spec: Search for any city in India
 
-**Milestone:** M2 · **Status:** Approved
+**Milestone:** M2 · **Status:** Done
 
 ## 1. Why
 As a traveller, I want to type the name of any city or tourist place in India and pick it from suggestions, so that I can plan trips beyond the 10 places the planner knows today.
 
 ## 2. Done when
 <!-- Each line is something you can try in the browser. -->
-- [ ] When I type 2 or more letters in "Start city" or "Places to visit", I see matching places with their state (e.g. "Hubballi, Karnataka"), and I can pick one with the mouse or the keyboard (↑ ↓ Enter, Esc to close).
-- [ ] I can add up to 4 places to visit; each shows as a tag with an × to remove it.
-- [ ] When I type a place that isn't in the list, I see "We don't have ‹name› yet. Try a nearby city", and the form won't submit it.
-- [ ] In the plan, every journey shows its travel time, marked either "from timetable data" or "estimated from distance".
-- [ ] "Share weather of the selected location" works for every place in the list.
+- [x] When I type 2 or more letters in "Start city" or "Places to visit", I see matching places with their state (e.g. "Hubballi, Karnataka"), and I can pick one with the mouse or the keyboard (↑ ↓ Enter, Esc to close).
+- [x] I can add up to 4 places to visit; each shows as a tag with an × to remove it.
+- [x] When I type a place that isn't in the list, I see "We don't have ‹name› yet. Try a nearby city", and the form won't submit it.
+- [x] In the plan, every journey shows its travel time, marked either "from timetable data" or "estimated from distance".
+- [x] "Share weather of the selected location" works for every place in the list.
 
 ## 3. Not now
 - Places that aren't in the list (no free text sent to the planner)
@@ -42,14 +42,21 @@ As a traveller, I want to type the name of any city or tourist place in India an
 - **No new dependencies.**
 
 ## 5. Tasks
-- [ ] 1. Add `india-places.json`, `india-climate-regions.json` and `travel-estimate-rules.json`. **You review a sample** of places, the regions and the speed assumptions before we go on.
-- [ ] 2. Update `lib/trip-data.ts`: load the new files, add travel times (timetable data first, else estimate) and weather by region, and remove `india-seasons.json`.
-- [ ] 3. Update `/api/plan` and `lib/trip-schema.ts` so code, not Gemini, fills in every travel time and its source.
-- [ ] 4. Add `components/place-search.tsx` and use it in the form for the start city and places to visit (tags, up to 4).
-- [ ] 5. Show the source label for each journey in the plan, and make the weather button use regions.
-- [ ] 6. Update the docs and changelog, run lint and build, and test the Kerala trip and a north India trip (e.g. Hubballi → Delhi, Agra, Jaipur).
+- [x] 1. Add `india-places.json`, `india-climate-regions.json` and `travel-estimate-rules.json`. **You review a sample** of places, the regions and the speed assumptions before we go on.
+- [x] 2. Update `lib/trip-data.ts`: load the new files, add travel times (timetable data first, else estimate) and weather by region, and remove `india-seasons.json`.
+- [x] 3. Update `/api/plan` and `lib/trip-schema.ts` so code, not Gemini, fills in every travel time and its source.
+- [x] 4. Add `components/place-search.tsx` and use it in the form for the start city and places to visit (tags, up to 4).
+- [x] 5. Show the source label for each journey in the plan, and make the weather button use regions.
+- [x] 6. Update the docs and changelog, run lint and build, and test the Kerala trip and a north India trip (e.g. Hubballi → Delhi, Agra, Jaipur).
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
-- [ ] `npm run lint` and `npm run build` pass
+- [x] Every line in "Done when" is true: checked by driving the page in a headless browser (typing, ↑ ↓ Enter, tags and ×, "We don't have 'Timbuktu' yet", source labels, weather for Kerala and north India places)
+- [x] `docs/critic-checklist.md` passes, except the "after pushing" items, which wait for the push
+- [x] `npm run lint` and `npm run build` pass, also with no API key set
+
+**Notes from building it**
+- 187 places (more than the planned ~150) in 13 climate regions; islands reachable only by air or sea are left out.
+- Hill speeds apply only to the last 50 km into a hill place; applying them to the whole trip made Delhi → Shimla 13.5–19 h by car.
+- Gemini kept writing the trip home backwards ("Hubballi → Alleppey") even when told not to, so code now fixes the direction on the first and last day.
+- Estimates run slow on fast train corridors (Delhi → Agra shows 3.5–5 h; real trains take about 2–3.5 h). Adding popular routes to `india-travel-times.json` fixes this.
+- Tested trips: Kerala (Hubballi → Kochi, Munnar, Alleppey; April) and north India (Hubballi → Delhi, Agra, Jaipur; November; typed as "Hubli" and "New Delhi").

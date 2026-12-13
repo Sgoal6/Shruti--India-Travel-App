@@ -113,6 +113,7 @@ ai-app-starter/
 │       └── plan/route.ts     # POST /api/plan: asks Gemini for a trip plan (server only)
 ├── components/
 │   ├── trip-form.tsx         # The trip form (runs in the browser)
+│   ├── place-search.tsx      # Search box with suggestions for picking places
 │   ├── trip-plan.tsx         # Shows the day-by-day plan and budget
 │   ├── weather-button.tsx    # "Share weather of the selected location" button
 │   └── photo-background.tsx  # Fading photos of India behind the page
@@ -121,9 +122,9 @@ ai-app-starter/
 │   ├── backgrounds.ts        # Background photos and their credits
 │   ├── gemini-errors.ts      # Friendly messages for key and model problems
 │   ├── months.ts             # Jan–Dec, shared by the form, the API and the data
-│   ├── trip-data.ts          # Reads and checks data/*.json (server only)
+│   ├── trip-data.ts          # Reads and checks data/*.json; works out travel times (server only)
 │   └── trip-schema.ts        # Zod rules for the trip form and the AI's plan
-├── data/                     # Reference data: travel times and seasons (see data/README.md)
+├── data/                     # Places, climate regions, travel times (see data/README.md)
 ├── docs/
 │   ├── spec-template.md      # One-page spec: copy it for every new feature
 │   ├── specs/                # Your specs live here (README.md explains how)
@@ -182,17 +183,20 @@ sequenceDiagram
   participant G as ✨ Gemini
   B->>S: POST /api/plan (trip details)
   S->>S: Check the details (Zod)
-  S->>D: Travel times and seasons for these places
+  S->>D: Weather and travel times for these places
   S->>G: Trip + data + API key
-  G-->>S: Plan in a fixed shape (checked with Zod)
+  G-->>S: Plan in a fixed shape (checked with Zod), journeys without times
+  S->>D: Travel time for each journey
   S->>S: Add up the budget, fits / tight / over
   S-->>B: { plan, budget }
 ```
 
-- **Travel times and seasons** come only from `data/*.json`. If a route isn't there, the plan says "check locally" instead of guessing.
+- **Places:** type in the search boxes to pick from 187 cities and tourist places across India. Other names work too (Cochin, Bangalore, Trichy). Places that aren't in the list can't be picked.
+- **Travel times never come from the AI.** Gemini only chooses each journey (from, to, mode); code then adds the time from `data/india-travel-times.json` ("from timetable data") or estimates it from the distance ("estimated from distance"). If neither works, the plan says "check locally".
+- **Seasons and weather** come from the place's climate region in `data/india-climate-regions.json`.
 - **Costs** are AI estimates, shown as ranges and labelled "Estimates". The total and the fits / tight / over verdict are worked out in code.
-- **🌤️ Share weather of the selected location** shows typical weather for the chosen places and month, straight from `data/india-seasons.json`. It's not a live forecast.
-- **Places:** the planner knows 10 South India places. To add more, see [`data/README.md`](data/README.md).
+- **🌤️ Share weather of the selected location** shows typical weather for the chosen places and month, from the climate regions. It's not a live forecast.
+- **To add a place or fix a travel time,** see [`data/README.md`](data/README.md).
 
 ## Working with AI coding assistants
 

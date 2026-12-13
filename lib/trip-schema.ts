@@ -109,14 +109,16 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
 // model sees, so they say where each value should come from.
 
 const TravelLegSchema = z.object({
-  from: z.string(),
-  to: z.string(),
-  mode: z.enum(["train", "bus", "road"]),
-  hours: z
+  from: z
     .string()
-    .describe(
-      'Travel time range copied from the travel-time data, e.g. "4–5 h", or "check locally" if the route is not in the data',
-    ),
+    .describe("Where this journey starts (e.g. the place the group is leaving on the way home). Exact place name from the travel-time table"),
+  to: z
+    .string()
+    .describe("Where this journey ends (e.g. the start city on the way home). Exact place name from the travel-time table"),
+  mode: z
+    .enum(["train", "bus", "road"])
+    .describe("A mode the travel-time table lists as possible for this journey"),
+  // No travel time here on purpose: code adds it from data/*.json.
 });
 
 const PlanDaySchema = z.object({
@@ -148,7 +150,24 @@ export const TripPlanSchema = z.object({
   tips: z.array(z.string()).describe("2–5 short practical tips"),
 });
 
-export type TripPlan = z.infer<typeof TripPlanSchema>;
+/** The plan exactly as Gemini returns it (journeys without times). */
+export type ModelTripPlan = z.infer<typeof TripPlanSchema>;
+export type TravelLeg = z.infer<typeof TravelLegSchema>;
+
+/** A journey after code has added its travel time from the data. */
+export type TimedTravelLeg = TravelLeg & {
+  /** e.g. "4–5 h", or "check locally" when there's no data */
+  hours: string;
+  /** Where the time came from; "none" when it couldn't be worked out. */
+  source: "timetable" | "estimate" | "none";
+};
+
+/** The plan as the app shows it: every journey has a time from the data. */
+export type TripPlan = Omit<ModelTripPlan, "days"> & {
+  days: (Omit<ModelTripPlan["days"][number], "travel"> & {
+    travel: TimedTravelLeg[];
+  })[];
+};
 export type BudgetItem = z.infer<typeof BudgetItemSchema>;
 
 /** Worked out in code from the plan's budget items, never by the model. */

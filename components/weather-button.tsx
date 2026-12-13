@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import type { Month } from "@/lib/months";
-import type { Place } from "@/lib/trip-data";
+import type { PlaceOption, Region } from "@/lib/trip-data";
 
 type Row = {
   place: string;
+  regionName: string;
   tempMinC: number;
   tempMaxC: number;
   rain: string;
@@ -23,15 +24,18 @@ const RAIN_ICON = { low: "☀️", medium: "🌦️", high: "🌧️" } as const
 /**
  * "Share weather of the selected location": shows the typical weather for the
  * places and month picked in the form. The numbers come from
- * data/india-seasons.json (passed in by the page), so there's no AI call and
- * no outside weather service. Typical weather, not a live forecast.
+ * data/india-places.json and data/india-climate-regions.json (passed in by
+ * the page): each place's weather is its climate region's. No AI call and no
+ * outside weather service. Typical weather, not a live forecast.
  */
 export function WeatherButton({
   places,
+  regions,
   selected,
   month,
 }: {
-  places: Place[];
+  places: PlaceOption[];
+  regions: Region[];
   selected: string[];
   month: string;
 }) {
@@ -47,8 +51,11 @@ export function WeatherButton({
     const rows: Row[] = [];
     for (const name of selected) {
       const place = places.find((p) => p.name === name);
-      const weather = place?.months.find((m) => m.month === (month as Month));
-      if (weather) rows.push({ place: name, ...weather });
+      const region = regions.find((r) => r.id === place?.region);
+      const weather = region?.months.find((m) => m.month === (month as Month));
+      if (region && weather) {
+        rows.push({ place: name, regionName: region.name, ...weather });
+      }
     }
     setShown({ month, rows });
   }
@@ -89,6 +96,9 @@ export function WeatherButton({
                   </span>
                   <span className={`text-xs ${RATING[row.rating].style}`}>
                     {RATING[row.rating].label}
+                  </span>
+                  <span className="w-full text-xs text-white/50 sm:w-auto">
+                    {row.regionName}
                   </span>
                 </li>
               ))}

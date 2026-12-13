@@ -1,0 +1,26 @@
+{
+  "about": "How travel time is estimated when a route is not in india-travel-times.json. Distance is the straight line between two places, multiplied by a detour factor to approximate the real road or rail distance; time is that distance divided by an average speed (including normal stops), shown as a range. Estimates only.",
+  "detourFactor": {
+    "road": 1.3,
+    "rail": 1.25,
+    "hillRoad": 1.6,
+    "hillRail": 1.7
+  },
+  "averageSpeedKmh": {
+    "road": 50,
+    "bus": 45,
+    "train": 55,
+    "hillRoad": 28,
+    "hillBus": 22,
+    "hillTrain": 20
+  },
+  "hillSectionKm": 50,
+  "rangeFactor": {
+    "low": 0.85,
+    "high": 1.2
+  },
+  "roundToHours": 0.5,
+  "minimumHours": 0.5,
+  "trainNeedsStationAtBothEnds": true,
+  "hillRule": "For each end that is a hill place, the last hillSectionKm of straight-line distance (or less, if the trip is shorter) uses the hill detour factors and hill speeds; the rest of the trip uses the normal ones."
+}

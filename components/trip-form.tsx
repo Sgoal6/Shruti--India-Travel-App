@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import { PlaceSearch } from "@/components/place-search";
 import { TripPlan } from "@/components/trip-plan";
 import { WeatherButton } from "@/components/weather-button";
 import { MONTHS } from "@/lib/months";
-import type { Place } from "@/lib/trip-data";
+import type { PlaceOption, Region } from "@/lib/trip-data";
 import {
   FOOD_OPTIONS,
   INTERESTS,
@@ -59,8 +60,16 @@ const FOOD_LABELS = {
  * them to POST /api/plan (which checks them again and calls Gemini) and
  * shows the plan. The API key never reaches this component.
  */
-export function TripForm({ places }: { places: Place[] }) {
-  const placeNames = places.map((place) => place.name);
+export function TripForm({
+  options,
+  regions,
+}: {
+  /** Every place the user can search for. */
+  options: PlaceOption[];
+  /** Climate regions, for the weather button. */
+  regions: Region[];
+}) {
+  const placeNames = options.map((place) => place.name);
   const [values, setValues] = useState<FormValues>(EMPTY_FORM);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -132,11 +141,15 @@ export function TripForm({ places }: { places: Place[] }) {
         <h2 className="text-xl font-semibold">Plan your trip</h2>
 
         <Field label="Start city" htmlFor="startCity" error={errors.startCity}>
-          <select
+          <PlaceSearch
             id="startCity"
-            value={values.startCity}
-            onChange={(e) => {
-              const city = e.target.value;
+            mode="single"
+            options={options}
+            selected={values.startCity || undefined}
+            placeholder="Type a city, e.g. Hubballi"
+            invalid={Boolean(errors.startCity)}
+            describedBy={errors.startCity ? "startCity-error" : undefined}
+            onPick={(city) => {
               update("startCity", city);
               // The start city can't also be a place to visit.
               if (values.destinations.includes(city)) {
@@ -146,45 +159,58 @@ export function TripForm({ places }: { places: Place[] }) {
                 );
               }
             }}
-            aria-invalid={Boolean(errors.startCity)}
-            aria-describedby={errors.startCity ? "startCity-error" : undefined}
-            className={inputClass}
-          >
-            <option value="">Choose a city…</option>
-            {placeNames.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
+            onClear={() => update("startCity", "")}
+          />
         </Field>
 
-        <Fieldset
-          legend={`Places to visit (up to ${MAX_DESTINATIONS})`}
-          name="destinations"
+        <Field
+          label={`Places to visit (up to ${MAX_DESTINATIONS})`}
+          htmlFor="destinations"
           error={errors.destinations}
         >
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {placeNames.map((name) => {
-              const checked = values.destinations.includes(name);
-              const disabled =
-                name === values.startCity ||
-                (!checked && values.destinations.length >= MAX_DESTINATIONS);
-              return (
-                <Choice
+          {values.destinations.length > 0 && (
+            <ul aria-label="Places you picked" className="mb-2 flex flex-wrap gap-2">
+              {values.destinations.map((name) => (
+                <li
                   key={name}
-                  type="checkbox"
-                  label={name}
-                  checked={checked}
-                  disabled={disabled}
-                  onChange={() =>
-                    update("destinations", toggle(values.destinations, name))
-                  }
-                />
-              );
-            })}
-          </div>
-        </Fieldset>
+                  className="flex items-center gap-1 rounded-full border border-amber-300/60 bg-amber-300/15 py-1 pl-3 pr-1 text-sm text-amber-100"
+                >
+                  {name}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      update(
+                        "destinations",
+                        values.destinations.filter((n) => n !== name),
+                      )
+                    }
+                    aria-label={`Remove ${name}`}
+                    className="flex size-6 items-center justify-center rounded-full text-amber-100/80 hover:bg-amber-300/25 hover:text-white focus-visible:outline-2 focus-visible:outline-amber-300"
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <PlaceSearch
+            id="destinations"
+            mode="multi"
+            options={options}
+            exclude={[values.startCity, ...values.destinations]}
+            disabled={values.destinations.length >= MAX_DESTINATIONS}
+            placeholder={
+              values.destinations.length >= MAX_DESTINATIONS
+                ? `You've picked ${MAX_DESTINATIONS} places`
+                : "Type a place, e.g. Munnar"
+            }
+            invalid={Boolean(errors.destinations)}
+            describedBy={errors.destinations ? "destinations-error" : undefined}
+            onPick={(name) =>
+              update("destinations", [...values.destinations, name])
+            }
+          />
+        </Field>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <Field
@@ -228,7 +254,8 @@ export function TripForm({ places }: { places: Place[] }) {
         {/* Re-created whenever the places or month change, so it never shows stale weather. */}
         <WeatherButton
           key={`${values.destinations.join(",")}|${values.month}`}
-          places={places}
+          places={options}
+          regions={regions}
           selected={values.destinations}
           month={values.month}
         />

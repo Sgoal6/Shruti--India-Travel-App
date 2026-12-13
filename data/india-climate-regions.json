@@ -1,0 +1,252 @@
+{
+  "about": "Typical weather and a best/good/avoid rating for each month, by climate region. Every place in india-places.json belongs to one region. Approximate values for planning, not forecasts. Temperatures in °C.",
+  "regions": [
+    {
+      "id": "kerala-coast",
+      "name": "Kerala coast and lowlands",
+      "note": "Hot and humid all year. Main monsoon June–August, more rain in October–November.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 24, "tempMaxC": 32, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 25, "tempMaxC": 33, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 26, "tempMaxC": 33, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 26, "tempMaxC": 32, "rain": "high"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 23, "tempMaxC": 29, "rain": "high"},
+        {"month": "Aug", "rating": "good", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "high"},
+        {"month": "Nov", "rating": "best", "tempMinC": 24, "tempMaxC": 31, "rain": "medium"},
+        {"month": "Dec", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"}
+      ]
+    },
+    {
+      "id": "southern-hills",
+      "name": "Southern hill stations",
+      "note": "Hill stations of the Western and Eastern Ghats, about 900–2,200 m up. Cool all year; heavy monsoon rain June–August.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 10, "tempMaxC": 22, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 11, "tempMaxC": 24, "rain": "low"},
+        {"month": "Mar", "rating": "best", "tempMinC": 13, "tempMaxC": 25, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 15, "tempMaxC": 26, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 15, "tempMaxC": 25, "rain": "medium"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 14, "tempMaxC": 21, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 14, "tempMaxC": 20, "rain": "high"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 14, "tempMaxC": 20, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 14, "tempMaxC": 21, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 14, "tempMaxC": 21, "rain": "high"},
+        {"month": "Nov", "rating": "good", "tempMinC": 13, "tempMaxC": 21, "rain": "medium"},
+        {"month": "Dec", "rating": "best", "tempMinC": 11, "tempMaxC": 21, "rain": "low"}
+      ]
+    },
+    {
+      "id": "konkan-coast",
+      "name": "Konkan and Goa coast",
+      "note": "West coast from Mumbai to Mangaluru. Very heavy monsoon June–September, when the sea is rough and many beach shacks close.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 20, "tempMaxC": 32, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 21, "tempMaxC": 32, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 23, "tempMaxC": 32, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 25, "tempMaxC": 33, "rain": "low"},
+        {"month": "May", "rating": "good", "tempMinC": 27, "tempMaxC": 33, "rain": "low"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 25, "tempMaxC": 30, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Sep", "rating": "avoid", "tempMinC": 24, "tempMaxC": 30, "rain": "high"},
+        {"month": "Oct", "rating": "good", "tempMinC": 24, "tempMaxC": 32, "rain": "medium"},
+        {"month": "Nov", "rating": "best", "tempMinC": 23, "tempMaxC": 33, "rain": "low"},
+        {"month": "Dec", "rating": "best", "tempMinC": 21, "tempMaxC": 33, "rain": "low"}
+      ]
+    },
+    {
+      "id": "southern-plateau",
+      "name": "Southern Karnataka plateau",
+      "note": "Mild all year, about 900 m up. Heaviest rain in September and October.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 15, "tempMaxC": 28, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 17, "tempMaxC": 31, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 19, "tempMaxC": 33, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 21, "tempMaxC": 34, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 21, "tempMaxC": 33, "rain": "medium"},
+        {"month": "Jun", "rating": "good", "tempMinC": 20, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Jul", "rating": "good", "tempMinC": 19, "tempMaxC": 28, "rain": "medium"},
+        {"month": "Aug", "rating": "good", "tempMinC": 19, "tempMaxC": 28, "rain": "medium"},
+        {"month": "Sep", "rating": "good", "tempMinC": 19, "tempMaxC": 28, "rain": "high"},
+        {"month": "Oct", "rating": "good", "tempMinC": 19, "tempMaxC": 28, "rain": "high"},
+        {"month": "Nov", "rating": "best", "tempMinC": 17, "tempMaxC": 27, "rain": "medium"},
+        {"month": "Dec", "rating": "best", "tempMinC": 15, "tempMaxC": 26, "rain": "low"}
+      ]
+    },
+    {
+      "id": "deccan-interior",
+      "name": "Deccan interior",
+      "note": "Inland Karnataka, Telangana and Maharashtra. Very hot from April to May; monsoon June–September.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 15, "tempMaxC": 29, "rain": "low"},
+        {"month": "Feb", "rating": "good", "tempMinC": 18, "tempMaxC": 32, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 21, "tempMaxC": 36, "rain": "low"},
+        {"month": "Apr", "rating": "avoid", "tempMinC": 24, "tempMaxC": 38, "rain": "low"},
+        {"month": "May", "rating": "avoid", "tempMinC": 25, "tempMaxC": 39, "rain": "medium"},
+        {"month": "Jun", "rating": "good", "tempMinC": 23, "tempMaxC": 33, "rain": "high"},
+        {"month": "Jul", "rating": "good", "tempMinC": 22, "tempMaxC": 29, "rain": "high"},
+        {"month": "Aug", "rating": "good", "tempMinC": 21, "tempMaxC": 29, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 21, "tempMaxC": 30, "rain": "high"},
+        {"month": "Oct", "rating": "good", "tempMinC": 20, "tempMaxC": 31, "rain": "medium"},
+        {"month": "Nov", "rating": "best", "tempMinC": 17, "tempMaxC": 29, "rain": "low"},
+        {"month": "Dec", "rating": "best", "tempMinC": 14, "tempMaxC": 28, "rain": "low"}
+      ]
+    },
+    {
+      "id": "east-coast-south",
+      "name": "Tamil Nadu and southern east coast",
+      "note": "Hot most of the year, hottest April–June. Main rain comes with the northeast monsoon, October–December.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 21, "tempMaxC": 29, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 22, "tempMaxC": 31, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 24, "tempMaxC": 33, "rain": "low"},
+        {"month": "Apr", "rating": "avoid", "tempMinC": 27, "tempMaxC": 35, "rain": "low"},
+        {"month": "May", "rating": "avoid", "tempMinC": 28, "tempMaxC": 38, "rain": "low"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 27, "tempMaxC": 37, "rain": "low"},
+        {"month": "Jul", "rating": "good", "tempMinC": 26, "tempMaxC": 35, "rain": "medium"},
+        {"month": "Aug", "rating": "good", "tempMinC": 26, "tempMaxC": 35, "rain": "medium"},
+        {"month": "Sep", "rating": "good", "tempMinC": 25, "tempMaxC": 34, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 24, "tempMaxC": 32, "rain": "high"},
+        {"month": "Nov", "rating": "good", "tempMinC": 23, "tempMaxC": 30, "rain": "high"},
+        {"month": "Dec", "rating": "best", "tempMinC": 22, "tempMaxC": 29, "rain": "medium"}
+      ]
+    },
+    {
+      "id": "east-coast-north",
+      "name": "Odisha, Bengal and the northern east coast",
+      "note": "Hot and humid from March to June; heavy monsoon June–September; pleasant winters.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 15, "tempMaxC": 27, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 18, "tempMaxC": 30, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 22, "tempMaxC": 34, "rain": "low"},
+        {"month": "Apr", "rating": "avoid", "tempMinC": 25, "tempMaxC": 36, "rain": "low"},
+        {"month": "May", "rating": "avoid", "tempMinC": 27, "tempMaxC": 37, "rain": "medium"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 27, "tempMaxC": 35, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 26, "tempMaxC": 32, "rain": "high"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 26, "tempMaxC": 32, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 26, "tempMaxC": 32, "rain": "high"},
+        {"month": "Oct", "rating": "best", "tempMinC": 24, "tempMaxC": 32, "rain": "medium"},
+        {"month": "Nov", "rating": "best", "tempMinC": 19, "tempMaxC": 30, "rain": "low"},
+        {"month": "Dec", "rating": "best", "tempMinC": 15, "tempMaxC": 27, "rain": "low"}
+      ]
+    },
+    {
+      "id": "northern-plains",
+      "name": "Northern plains",
+      "note": "Delhi, Uttar Pradesh, Punjab and Bihar. Very hot April–June, monsoon July–September, cold and foggy in December–January.",
+      "months": [
+        {"month": "Jan", "rating": "good", "tempMinC": 7, "tempMaxC": 21, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 10, "tempMaxC": 24, "rain": "low"},
+        {"month": "Mar", "rating": "best", "tempMinC": 15, "tempMaxC": 30, "rain": "low"},
+        {"month": "Apr", "rating": "avoid", "tempMinC": 21, "tempMaxC": 36, "rain": "low"},
+        {"month": "May", "rating": "avoid", "tempMinC": 26, "tempMaxC": 40, "rain": "low"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 28, "tempMaxC": 39, "rain": "medium"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 27, "tempMaxC": 35, "rain": "high"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 26, "tempMaxC": 34, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 25, "tempMaxC": 34, "rain": "medium"},
+        {"month": "Oct", "rating": "best", "tempMinC": 19, "tempMaxC": 33, "rain": "low"},
+        {"month": "Nov", "rating": "best", "tempMinC": 12, "tempMaxC": 28, "rain": "low"},
+        {"month": "Dec", "rating": "good", "tempMinC": 8, "tempMaxC": 23, "rain": "low"}
+      ]
+    },
+    {
+      "id": "west-arid",
+      "name": "Rajasthan and Gujarat",
+      "note": "Dry. Very hot April–July; short monsoon July–September; cool, sunny winters.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 8, "tempMaxC": 22, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 11, "tempMaxC": 26, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 16, "tempMaxC": 31, "rain": "low"},
+        {"month": "Apr", "rating": "avoid", "tempMinC": 22, "tempMaxC": 37, "rain": "low"},
+        {"month": "May", "rating": "avoid", "tempMinC": 26, "tempMaxC": 41, "rain": "low"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 28, "tempMaxC": 39, "rain": "medium"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 26, "tempMaxC": 34, "rain": "high"},
+        {"month": "Aug", "rating": "good", "tempMinC": 25, "tempMaxC": 32, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 24, "tempMaxC": 33, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 19, "tempMaxC": 33, "rain": "low"},
+        {"month": "Nov", "rating": "best", "tempMinC": 13, "tempMaxC": 29, "rain": "low"},
+        {"month": "Dec", "rating": "best", "tempMinC": 9, "tempMaxC": 24, "rain": "low"}
+      ]
+    },
+    {
+      "id": "central-india",
+      "name": "Central India",
+      "note": "Madhya Pradesh, Vidarbha and Chhattisgarh. Very hot April–June, monsoon July–September. Tiger reserves usually close their core zones from July to September.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 10, "tempMaxC": 25, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 12, "tempMaxC": 28, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 17, "tempMaxC": 33, "rain": "low"},
+        {"month": "Apr", "rating": "avoid", "tempMinC": 22, "tempMaxC": 38, "rain": "low"},
+        {"month": "May", "rating": "avoid", "tempMinC": 26, "tempMaxC": 41, "rain": "low"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 25, "tempMaxC": 37, "rain": "high"},
+        {"month": "Jul", "rating": "good", "tempMinC": 23, "tempMaxC": 30, "rain": "high"},
+        {"month": "Aug", "rating": "good", "tempMinC": 22, "tempMaxC": 29, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 21, "tempMaxC": 30, "rain": "medium"},
+        {"month": "Oct", "rating": "best", "tempMinC": 18, "tempMaxC": 31, "rain": "low"},
+        {"month": "Nov", "rating": "best", "tempMinC": 13, "tempMaxC": 28, "rain": "low"},
+        {"month": "Dec", "rating": "best", "tempMinC": 10, "tempMaxC": 25, "rain": "low"}
+      ]
+    },
+    {
+      "id": "himalayan-hills",
+      "name": "Himalayan and northeast hill stations",
+      "note": "Hill stations about 1,000–2,800 m up. Cold winters with snow in places; pleasant summers; heavy monsoon rain July–August with landslide risk.",
+      "months": [
+        {"month": "Jan", "rating": "good", "tempMinC": 2, "tempMaxC": 10, "rain": "medium"},
+        {"month": "Feb", "rating": "good", "tempMinC": 3, "tempMaxC": 12, "rain": "medium"},
+        {"month": "Mar", "rating": "best", "tempMinC": 7, "tempMaxC": 17, "rain": "medium"},
+        {"month": "Apr", "rating": "best", "tempMinC": 11, "tempMaxC": 21, "rain": "low"},
+        {"month": "May", "rating": "best", "tempMinC": 15, "tempMaxC": 25, "rain": "low"},
+        {"month": "Jun", "rating": "good", "tempMinC": 16, "tempMaxC": 25, "rain": "medium"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 16, "tempMaxC": 22, "rain": "high"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 15, "tempMaxC": 21, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 14, "tempMaxC": 21, "rain": "medium"},
+        {"month": "Oct", "rating": "best", "tempMinC": 10, "tempMaxC": 19, "rain": "low"},
+        {"month": "Nov", "rating": "best", "tempMinC": 6, "tempMaxC": 15, "rain": "low"},
+        {"month": "Dec", "rating": "good", "tempMinC": 3, "tempMaxC": 12, "rain": "low"}
+      ]
+    },
+    {
+      "id": "high-altitude",
+      "name": "High Himalaya and cold deserts",
+      "note": "Ladakh, Spiti and other places above about 2,800 m. Freezing winters, when many roads close; the travel season is roughly May–October. Thin air: rest on arrival.",
+      "months": [
+        {"month": "Jan", "rating": "avoid", "tempMinC": -14, "tempMaxC": -2, "rain": "low"},
+        {"month": "Feb", "rating": "avoid", "tempMinC": -12, "tempMaxC": 1, "rain": "low"},
+        {"month": "Mar", "rating": "avoid", "tempMinC": -6, "tempMaxC": 7, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": -1, "tempMaxC": 13, "rain": "low"},
+        {"month": "May", "rating": "best", "tempMinC": 3, "tempMaxC": 17, "rain": "low"},
+        {"month": "Jun", "rating": "best", "tempMinC": 7, "tempMaxC": 23, "rain": "low"},
+        {"month": "Jul", "rating": "best", "tempMinC": 10, "tempMaxC": 26, "rain": "low"},
+        {"month": "Aug", "rating": "best", "tempMinC": 10, "tempMaxC": 25, "rain": "low"},
+        {"month": "Sep", "rating": "best", "tempMinC": 5, "tempMaxC": 21, "rain": "low"},
+        {"month": "Oct", "rating": "good", "tempMinC": -2, "tempMaxC": 14, "rain": "low"},
+        {"month": "Nov", "rating": "avoid", "tempMinC": -8, "tempMaxC": 6, "rain": "low"},
+        {"month": "Dec", "rating": "avoid", "tempMinC": -12, "tempMaxC": 1, "rain": "low"}
+      ]
+    },
+    {
+      "id": "northeast-plains",
+      "name": "Northeast plains and valleys",
+      "note": "Assam and the valleys of the northeast. Rain from April to October, heaviest June–August; national parks such as Kaziranga usually close May–October.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 11, "tempMaxC": 24, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 13, "tempMaxC": 27, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 17, "tempMaxC": 30, "rain": "medium"},
+        {"month": "Apr", "rating": "good", "tempMinC": 20, "tempMaxC": 31, "rain": "high"},
+        {"month": "May", "rating": "avoid", "tempMinC": 22, "tempMaxC": 31, "rain": "high"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 24, "tempMaxC": 32, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 25, "tempMaxC": 32, "rain": "high"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 25, "tempMaxC": 32, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 24, "tempMaxC": 32, "rain": "high"},
+        {"month": "Oct", "rating": "best", "tempMinC": 21, "tempMaxC": 30, "rain": "medium"},
+        {"month": "Nov", "rating": "best", "tempMinC": 16, "tempMaxC": 28, "rain": "low"},
+        {"month": "Dec", "rating": "best", "tempMinC": 12, "tempMaxC": 25, "rain": "low"}
+      ]
+    }
+  ]
+}

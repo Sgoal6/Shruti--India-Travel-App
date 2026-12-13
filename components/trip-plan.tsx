@@ -30,9 +30,13 @@ export function TripPlan({ result }: { result: PlanResponse }) {
                 <ul className="mt-3 space-y-1 text-sm text-sky-200">
                   {day.travel.map((leg, i) => (
                     <li key={i}>
-                      {modeIcon(leg.mode)} {leg.from} → {leg.to} by {leg.mode}
+                      {modeIcon(leg.mode)} {leg.from} → {leg.to} by{" "}
+                      {leg.mode === "road" ? "car" : leg.mode}
                       {" · "}
-                      {leg.hours}
+                      <span className="font-medium">{leg.hours}</span>{" "}
+                      <span className={`text-xs ${SOURCE[leg.source].style}`}>
+                        ({SOURCE[leg.source].label})
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -124,7 +128,7 @@ export function TripPlan({ result }: { result: PlanResponse }) {
 
       <p className="text-center text-xs text-white/50">
         Planned by {model}. Travel times and seasons come from the app&apos;s
-        reference data; costs are AI estimates.
+        reference data, never from the AI; costs are AI estimates.
       </p>
     </div>
   );
@@ -164,6 +168,13 @@ function rupeeRange(min: number, max: number) {
     ? rupees(min)
     : `₹${min.toLocaleString("en-IN")}–${max.toLocaleString("en-IN")}`;
 }
+
+/** How each journey's travel time was worked out. */
+const SOURCE = {
+  timetable: { label: "from timetable data", style: "text-emerald-300/90" },
+  estimate: { label: "estimated from distance", style: "text-sky-300/80" },
+  none: { label: "no data for this journey", style: "text-amber-300/90" },
+} as const;
 
 function modeIcon(mode: string) {
   return mode === "train" ? "🚆" : mode === "bus" ? "🚌" : "🚗";

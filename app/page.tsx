@@ -1,7 +1,7 @@
 import { PhotoBackground } from "@/components/photo-background";
 import { BACKGROUND_PHOTOS } from "@/lib/backgrounds";
 import { TripForm } from "@/components/trip-form";
-import { getPlaces } from "@/lib/trip-data";
+import { getPlaceOptions, getRegions } from "@/lib/trip-data";
 
 type ChangelogEntry = {
   milestone: string;
@@ -13,8 +13,12 @@ type ChangelogEntry = {
 const changelog: ChangelogEntry[] = [
   {
     milestone: "M2",
-    title: "Photos of India",
+    title: "Photos of India and search for any city",
     changes: [
+      "Search boxes with suggestions for 187 cities and tourist places across India, including other names (Cochin, Bangalore)",
+      "Places to visit show as tags you can remove",
+      "Gemini no longer writes travel times: code adds each one from timetable data or estimates it from distance, and labels which",
+      "Weather and seasons come from 13 climate regions",
       "Background photos: houseboats and coconut palms, the Taj Mahal, fishing boats on a Kerala beach, and the Red Fort",
       "Photos fade slowly from one to the next; one still photo when \"reduce motion\" is on",
       "Freely licensed photos from Wikimedia Commons, credited at the bottom of the page",
@@ -62,7 +66,7 @@ export default function Home() {
         <p className="mt-4 text-lg text-white/75">
           A multi-agent assistant that plans realistic trips across India.
         </p>
-        <TripForm places={getPlaces()} />
+        <TripForm options={getPlaceOptions()} regions={getRegions()} />
 
         <section aria-labelledby="changelog" className="mt-16 text-left">
           <h2
