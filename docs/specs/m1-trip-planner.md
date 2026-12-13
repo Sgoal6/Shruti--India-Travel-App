@@ -10,7 +10,7 @@ As a family planning a trip in India, I want to enter my trip details and get a 
 - [x] When I open the home page, I see a form asking for start city, places to visit, number of days, travellers (adults, children, elders), month, travel by bus / train / mix, total budget in ₹, food preference (vegetarian or not) and interests.
 - [x] When I leave a required field empty, I see which field needs fixing, and no plan is made.
 - [x] When I submit a valid form, I see a short day-by-day plan: where I go, how I travel between stops, food ideas that match my food preference, and where I stay each night.
-- [ ] Below the plan, I see a budget table with a ₹ range for each item and a total, clearly labelled as estimates, plus one line saying whether it fits my budget.
+- [x] Below the plan, I see a budget table with a ₹ range for each item and a total, clearly labelled as estimates, plus one line saying whether it fits my budget.
 - [x] When the AI fails or the key is missing, I see a friendly message instead of a crash.
 - [x] When I pick places and a month and press "Share weather of the selected location", I see the typical temperature range and rain for each place in that month (in place of the old "Give me a quote" button).
 
