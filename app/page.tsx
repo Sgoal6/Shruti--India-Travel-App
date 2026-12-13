@@ -12,6 +12,15 @@ type ChangelogEntry = {
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
   {
+    milestone: "M3b",
+    title: "Convert prices into other currencies",
+    changes: [
+      "Ask the chat for an amount in another currency, e.g. \"our budget in US dollars\"",
+      "Live European Central Bank rates from the free Frankfurter API, rounded to whole numbers, with the rate date",
+      "Labelled as estimates; says so instead of guessing when a currency isn't covered or the service is down",
+    ],
+  },
+  {
     milestone: "M3",
     title: "Ask follow-up questions about your trip",
     changes: [

@@ -122,7 +122,7 @@ ai-app-starter/
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
 │   ├── backgrounds.ts        # Background photos and their credits
-│   ├── chat-tools.ts         # Look-ups the chat can use: travel time, weather (server only)
+│   ├── chat-tools.ts         # Look-ups the chat can use: travel time, weather, currency (server only)
 │   ├── gemini-errors.ts      # Friendly messages for key and model problems
 │   ├── months.ts             # Jan–Dec, shared by the form, the API and the data
 │   ├── prompts.ts            # The chat's instructions to Gemini (server only)
@@ -223,6 +223,7 @@ sequenceDiagram
 
 - **It knows your trip.** The trip details and the plan go with every question, so answers use your places, days, travellers, month, budget and food preference. Follow-up questions remember the earlier ones in the same chat.
 - **Times and weather still come from the data.** When you ask about a journey that isn't in the plan, Gemini asks the app (`lib/chat-tools.ts`), which answers from `data/*.json` and says "from timetable data" or "estimated from distance". If the data doesn't have it, the answer says "check locally".
+- **Currency conversions come from live rates.** Ask "what's our budget in US dollars?" and Gemini asks the app's `convertCurrency` tool, which gets the latest European Central Bank rate from the free [Frankfurter API](https://frankfurter.dev) (no key needed). Answers are rounded to whole numbers, give the date of the rate, and are labelled as estimates, because banks, cards and exchange counters charge more. Only the amount and currency codes are sent, never anything about you or your trip. Frankfurter covers about 30 currencies; for others (such as Sri Lankan rupees or UAE dirhams) the chat says it can't convert. If the service is down, the chat says it couldn't get a rate and doesn't guess.
 - **It can't change your plan.** It can suggest changes; to apply them, edit the form and plan again. A new plan starts a fresh chat.
 - **Limits:** up to 10 questions per chat (20 messages) and 1,000 characters per question. Answers are short, plain text.
 - The chat isn't saved: reloading the page clears it.

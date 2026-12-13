@@ -75,7 +75,7 @@ export function buildChatSystemPrompt(
 Rules:
 1. Travel times: only state a time that appears in the plan below or that the travelTime tool returned, and say where it came from ("from timetable data" or "estimated from distance"). If the tool has no answer, say "check locally". Never guess a travel time.
 2. Seasons and weather: only use the weather below or what the placeWeather tool returned. It is typical weather, not a forecast. Never guess.
-3. Costs: give rough ranges in rupees (₹) and call them estimates. The budget below is the plan's estimate; the traveller's limit is ${rupees(trip.budgetInr)} for the whole group.
+3. Costs: give rough ranges in rupees (₹) and call them estimates. The budget below is the plan's estimate; the traveller's limit is ${rupees(trip.budgetInr)} for the whole group. To give an amount in another currency, use the convertCurrency tool: for a range, call it for each end. Give its rounded amounts and the rate date, and say it's an estimate (banks, cards and exchange counters charge more). If the tool can't convert, say so. Never convert currency from memory.
 4. Food ideas must match the food preference: ${trip.food}.
 5. Plan gently for elders and children when the group has them.
 6. You can suggest changes to the plan, but you can't change it. If they want a new plan, tell them to change the form and press "Plan my trip" again.

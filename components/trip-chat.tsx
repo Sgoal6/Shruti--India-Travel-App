@@ -15,6 +15,7 @@ import {
 const TOOL_LABELS: Record<string, string> = {
   "tool-travelTime": "Checking travel time in the app's data…",
   "tool-placeWeather": "Checking typical weather in the app's data…",
+  "tool-convertCurrency": "Checking exchange rates…",
 };
 
 /**
@@ -71,8 +72,8 @@ export function TripChat({ trip, plan }: { trip: TripRequest; plan: TripPlan }) 
         Ask about your trip
       </h2>
       <p className="mt-1 text-xs text-white/60">
-        Travel times and weather come from the app&apos;s data; costs are
-        estimates. The chat can suggest changes, but to change the plan, edit
+        Travel times and weather come from the app&apos;s data; costs and
+        currency conversions are estimates. The chat can suggest changes, but to change the plan, edit
         the form and plan again.
       </p>
 
