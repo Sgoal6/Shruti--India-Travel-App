@@ -1,4 +1,5 @@
-import { Rangoli } from "@/components/rangoli";
+import { PhotoBackground } from "@/components/photo-background";
+import { BACKGROUND_PHOTOS } from "@/lib/backgrounds";
 import { TripForm } from "@/components/trip-form";
 import { getPlaces } from "@/lib/trip-data";
 
@@ -10,6 +11,15 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "M2",
+    title: "Photos of India",
+    changes: [
+      "Background photos: houseboats and coconut palms, the Taj Mahal, fishing boats on a Kerala beach, and the Red Fort",
+      "Photos fade slowly from one to the next; one still photo when \"reduce motion\" is on",
+      "Freely licensed photos from Wikimedia Commons, credited at the bottom of the page",
+    ],
+  },
   {
     milestone: "M1",
     title: "Day-by-day trip planner",
@@ -39,14 +49,10 @@ const changelog: ChangelogEntry[] = [
 export default function Home() {
   return (
     <main className="bg-palace-night relative flex flex-1 items-center justify-center overflow-hidden px-6 py-24 text-white">
-      {/* Decorative rangoli art, behind everything */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <Rangoli className="absolute bottom-0 left-1/2 w-[150vmin] max-w-none -translate-x-1/2 translate-y-1/2 opacity-20 sm:w-[100vmin]" />
-        <Rangoli className="absolute -left-20 -top-20 w-52 opacity-15 sm:-left-28 sm:-top-28 sm:w-80" />
-        <Rangoli className="absolute -right-20 -top-20 w-52 opacity-15 sm:-right-28 sm:-top-28 sm:w-80" />
-      </div>
+      {/* Photos of India behind everything; the night-sky colours show if they don't load. */}
+      <PhotoBackground />
 
-      <div className="relative w-full max-w-2xl text-center">
+      <div className="relative w-full max-w-2xl text-center [text-shadow:0_1px_10px_rgb(2_6_23/0.7)]">
         <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
           AI Developers Workshop
         </p>
@@ -86,6 +92,33 @@ export default function Home() {
             ))}
           </ol>
         </section>
+
+        <footer className="mt-16 text-left text-xs text-white/60">
+          <h2 className="font-medium uppercase tracking-widest">
+            Photo credits
+          </h2>
+          <ul className="mt-2 space-y-1">
+            {BACKGROUND_PHOTOS.map((photo) => (
+              <li key={photo.src}>
+                <a
+                  href={photo.sourceUrl}
+                  className="underline decoration-white/30 underline-offset-2 hover:text-white"
+                >
+                  {photo.alt}
+                </a>
+                {" by "}
+                {photo.author}, licensed under{" "}
+                <a
+                  href={photo.licenceUrl}
+                  className="underline decoration-white/30 underline-offset-2 hover:text-white"
+                >
+                  {photo.licence}
+                </a>
+                , via Wikimedia Commons.
+              </li>
+            ))}
+          </ul>
+        </footer>
       </div>
     </main>
   );

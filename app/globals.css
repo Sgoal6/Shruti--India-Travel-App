@@ -37,3 +37,43 @@ body {
     radial-gradient(ellipse 110% 55% at 50% 110%, rgb(234 88 12 / 0.45), transparent 75%),
     linear-gradient(to bottom, #0b1026 0%, #1e1b4b 50%, #3b1d4a 78%, #7c2d12 100%);
 }
+
+/*
+ * Home page photo background (components/photo-background.tsx).
+ * 4 photos × 8 s = a 32 s loop. Each photo fades in, stays, then fades out
+ * while the next one fades in; the component staggers them by 8 s.
+ * If you add or remove photos, change 32s to (number of photos × 8 s) and
+ * scale the percentages so each photo's share is 100% ÷ number of photos.
+ */
+.bg-photo {
+  opacity: 0;
+  animation: bg-fade 32s linear infinite both;
+}
+
+@keyframes bg-fade {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* "Reduce motion": show the first photo only, with no fading. */
+@media (prefers-reduced-motion: reduce) {
+  .bg-photo {
+    animation: none;
+  }
+  .bg-photo:first-child {
+    opacity: 1;
+  }
+}

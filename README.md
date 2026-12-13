@@ -115,9 +115,10 @@ ai-app-starter/
 │   ├── trip-form.tsx         # The trip form (runs in the browser)
 │   ├── trip-plan.tsx         # Shows the day-by-day plan and budget
 │   ├── weather-button.tsx    # "Share weather of the selected location" button
-│   └── rangoli.tsx           # Decorative rangoli art for the landing page
+│   └── photo-background.tsx  # Fading photos of India behind the page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
+│   ├── backgrounds.ts        # Background photos and their credits
 │   ├── gemini-errors.ts      # Friendly messages for key and model problems
 │   ├── months.ts             # Jan–Dec, shared by the form, the API and the data
 │   ├── trip-data.ts          # Reads and checks data/*.json (server only)
@@ -128,6 +129,7 @@ ai-app-starter/
 │   ├── specs/                # Your specs live here (README.md explains how)
 │   └── critic-checklist.md   # Review every change against this
 ├── public/                   # Static files served as-is
+│   └── backgrounds/          # The background photos (see "Background photos" below)
 ├── CLAUDE.md                 # Project rules for AI coding assistants…
 ├── AGENTS.md                 # …the same rules for Codex, Cursor and others…
 ├── GEMINI.md                 # …and for Gemini CLI
@@ -159,6 +161,14 @@ Open **`/api/health`** in the browser to see a JSON report. It makes one tiny ca
 | "rate limit or quota reached" | Too many calls. Wait a minute |
 
 > Each trip plan and each visit to `/api/health` is a real Gemini call that counts against your quota, so don't share your link with a crowd until you add limits. The weather button makes no AI call.
+
+## Background photos (M2)
+
+The home page fades between 4 photos of India: houseboats and coconut palms on the Kerala backwaters, the Taj Mahal, fishing boats on Poovar beach, and the Red Fort. With "reduce motion" turned on, it shows the first photo only.
+
+- All 4 come from [Wikimedia Commons](https://commons.wikimedia.org) under free licences (CC BY, CC BY-SA, Free Art License). These licences require crediting the photographer, the licence and the source, so the credits are shown at the bottom of the page.
+- **To swap a photo:** find one on Wikimedia Commons with a free licence, download a ~1600 px wide copy into `public/backgrounds/`, and update its entry (file, size, description, photographer, licence, link) in `lib/backgrounds.ts`. The credits update automatically.
+- Don't use photos from Google Images or other sites unless you know you're allowed to: most photos online are copyrighted.
 
 ## How the trip planner works (M1)
 
