@@ -154,21 +154,51 @@ export const TripPlanSchema = z.object({
 export type ModelTripPlan = z.infer<typeof TripPlanSchema>;
 export type TravelLeg = z.infer<typeof TravelLegSchema>;
 
-/** A journey after code has added its travel time from the data. */
-export type TimedTravelLeg = TravelLeg & {
-  /** e.g. "4–5 h", or "check locally" when there's no data */
-  hours: string;
-  /** Where the time came from; "none" when it couldn't be worked out. */
-  source: "timetable" | "estimate" | "none";
-};
-
-/** The plan as the app shows it: every journey has a time from the data. */
-export type TripPlan = Omit<ModelTripPlan, "days"> & {
-  days: (Omit<ModelTripPlan["days"][number], "travel"> & {
-    travel: TimedTravelLeg[];
-  })[];
-};
 export type BudgetItem = z.infer<typeof BudgetItemSchema>;
+
+// ---------------------------------------------------------------------------
+// The plan as the app shows it: every journey has a time from the data.
+// Also used to check the plan the browser sends back with chat questions, so
+// it has size limits (it comes from the browser, which can't be trusted).
+
+const text = (max: number) => z.string().max(max);
+const list = <T extends z.ZodType>(item: T, max: number) => z.array(item).max(max);
+
+const TimedTravelLegSchema = z.object({
+  from: text(80),
+  to: text(80),
+  mode: z.enum(["train", "bus", "road"]),
+  /** e.g. "4–5 h", or "check locally" when there's no data */
+  hours: text(40),
+  /** Where the time came from; "none" when it couldn't be worked out. */
+  source: z.enum(["timetable", "estimate", "none"]),
+});
+
+export const TimedTripPlanSchema = z.object({
+  days: list(
+    z.object({
+      day: z.number().int().min(1).max(MAX_DAYS + 2),
+      title: text(200),
+      travel: list(TimedTravelLegSchema, 6),
+      activities: list(text(300), 10),
+      food: list(text(200), 10),
+      stay: text(200),
+    }),
+    MAX_DAYS + 2,
+  ).min(1),
+  budget: list(
+    z.object({
+      item: text(200),
+      minInr: z.number().int().min(0),
+      maxInr: z.number().int().min(0),
+    }),
+    12,
+  ).min(1),
+  tips: list(text(400), 10),
+});
+
+export type TimedTravelLeg = z.infer<typeof TimedTravelLegSchema>;
+export type TripPlan = z.infer<typeof TimedTripPlanSchema>;
 
 /** Worked out in code from the plan's budget items, never by the model. */
 export type BudgetSummary = {
@@ -184,3 +214,31 @@ export type PlanResponse = {
   budget: BudgetSummary;
   model: string;
 };
+
+// ---------------------------------------------------------------------------
+// Chat about the trip (POST /api/chat)
+
+/** Most messages in one chat (questions and answers together). */
+export const MAX_CHAT_MESSAGES = 20;
+/** Longest question a traveller can send, in characters. */
+export const MAX_QUESTION_CHARS = 1000;
+
+export const CHAT_FULL_MESSAGE =
+  "This chat is full. Plan the trip again to start a new one.";
+export const QUESTION_TOO_LONG_MESSAGE = `Please keep your question under ${MAX_QUESTION_CHARS.toLocaleString("en-IN")} characters.`;
+
+/**
+ * What the chat sends with every question: the conversation so far, plus the
+ * trip details and the plan the traveller is looking at. The messages' own
+ * shape is checked by the AI SDK (validateUIMessages) in the route.
+ */
+export function chatRequestSchema(placeNames: readonly string[]) {
+  return z.object({
+    messages: z
+      .array(z.unknown())
+      .min(1, "Ask a question to start the chat.")
+      .max(MAX_CHAT_MESSAGES, CHAT_FULL_MESSAGE),
+    trip: tripRequestSchema(placeNames),
+    plan: TimedTripPlanSchema,
+  });
+}

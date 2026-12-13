@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.139",
+    "@ai-sdk/react": "4.0.201",
     "ai": "^7.1.5",
     "next": "16.5.1",
     "react": "19.3.1",

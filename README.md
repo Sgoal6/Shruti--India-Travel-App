@@ -110,20 +110,24 @@ ai-app-starter/
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
-│       └── plan/route.ts     # POST /api/plan: asks Gemini for a trip plan (server only)
+│       ├── plan/route.ts     # POST /api/plan: asks Gemini for a trip plan (server only)
+│       └── chat/route.ts     # POST /api/chat: streams answers about the plan (server only)
 ├── components/
 │   ├── trip-form.tsx         # The trip form (runs in the browser)
 │   ├── place-search.tsx      # Search box with suggestions for picking places
 │   ├── trip-plan.tsx         # Shows the day-by-day plan and budget
+│   ├── trip-chat.tsx         # Chat under the plan for follow-up questions
 │   ├── weather-button.tsx    # "Share weather of the selected location" button
 │   └── photo-background.tsx  # Fading photos of India behind the page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
 │   ├── backgrounds.ts        # Background photos and their credits
+│   ├── chat-tools.ts         # Look-ups the chat can use: travel time, weather (server only)
 │   ├── gemini-errors.ts      # Friendly messages for key and model problems
 │   ├── months.ts             # Jan–Dec, shared by the form, the API and the data
+│   ├── prompts.ts            # The chat's instructions to Gemini (server only)
 │   ├── trip-data.ts          # Reads and checks data/*.json; works out travel times (server only)
-│   └── trip-schema.ts        # Zod rules for the trip form and the AI's plan
+│   └── trip-schema.ts        # Zod rules for the trip form, the AI's plan and the chat
 ├── data/                     # Places, climate regions, travel times (see data/README.md)
 ├── docs/
 │   ├── spec-template.md      # One-page spec: copy it for every new feature
@@ -138,7 +142,7 @@ ai-app-starter/
 └── package.json              # Scripts and dependencies
 ```
 
-**Already installed for later milestones:** the [Vercel AI SDK](https://ai-sdk.dev) (`ai`, `@ai-sdk/google`) for model calls, and [Zod](https://zod.dev) for checking that data has the shape we expect.
+**Already installed for later milestones:** the [Vercel AI SDK](https://ai-sdk.dev) (`ai`, `@ai-sdk/google`, and `@ai-sdk/react` for the chat) for model calls, and [Zod](https://zod.dev) for checking that data has the shape we expect.
 
 ## Commands
 
@@ -161,7 +165,7 @@ Open **`/api/health`** in the browser to see a JSON report. It makes one tiny ca
 | "Gemini doesn't recognise the model" | The model ID in `lib/model.ts` is wrong or retired |
 | "rate limit or quota reached" | Too many calls. Wait a minute |
 
-> Each trip plan and each visit to `/api/health` is a real Gemini call that counts against your quota, so don't share your link with a crowd until you add limits. The weather button makes no AI call.
+> Each trip plan, each chat question and each visit to `/api/health` is a real Gemini call that counts against your quota, so don't share your link with a crowd until you add limits. The weather button makes no AI call.
 
 ## Background photos (M2)
 
@@ -197,6 +201,31 @@ sequenceDiagram
 - **Costs** are AI estimates, shown as ranges and labelled "Estimates". The total and the fits / tight / over verdict are worked out in code.
 - **🌤️ Share weather of the selected location** shows typical weather for the chosen places and month, from the climate regions. It's not a live forecast.
 - **To add a place or fix a travel time,** see [`data/README.md`](data/README.md).
+
+## Asking about your trip (M3)
+
+Under each plan there's a chat box. Pick a suggested question or type your own, and the answer appears word by word. Press **Stop** to cut an answer short.
+
+```mermaid
+sequenceDiagram
+  participant B as 🌐 Browser (chat)
+  participant S as 🔒 /api/chat (server)
+  participant D as 📄 data/*.json
+  participant G as ✨ Gemini
+  B->>S: POST /api/chat (messages + trip + plan)
+  S->>S: Check sizes and shapes (Zod)
+  S->>G: Instructions from lib/prompts.ts + trip + chat + API key
+  G->>S: "Look up a travel time / the weather"
+  S->>D: Look it up
+  S-->>G: The answer from the data
+  G-->>B: Answer, streamed word by word
+```
+
+- **It knows your trip.** The trip details and the plan go with every question, so answers use your places, days, travellers, month, budget and food preference. Follow-up questions remember the earlier ones in the same chat.
+- **Times and weather still come from the data.** When you ask about a journey that isn't in the plan, Gemini asks the app (`lib/chat-tools.ts`), which answers from `data/*.json` and says "from timetable data" or "estimated from distance". If the data doesn't have it, the answer says "check locally".
+- **It can't change your plan.** It can suggest changes; to apply them, edit the form and plan again. A new plan starts a fresh chat.
+- **Limits:** up to 10 questions per chat (20 messages) and 1,000 characters per question. Answers are short, plain text.
+- The chat isn't saved: reloading the page clears it.
 
 ## Working with AI coding assistants
 

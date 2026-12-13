@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { PlaceSearch } from "@/components/place-search";
+import { TripChat } from "@/components/trip-chat";
 import { TripPlan } from "@/components/trip-plan";
 import { WeatherButton } from "@/components/weather-button";
 import { MONTHS } from "@/lib/months";
@@ -15,6 +16,7 @@ import {
   fieldErrors,
   tripRequestSchema,
   type PlanResponse,
+  type TripRequest,
 } from "@/lib/trip-schema";
 
 /** What the form holds while the user types: text, as the inputs give it. */
@@ -45,7 +47,7 @@ const EMPTY_FORM: FormValues = {
 type Status =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "done"; result: PlanResponse }
+  | { kind: "done"; result: PlanResponse; trip: TripRequest; planId: number }
   | { kind: "error"; message: string };
 
 const TRANSPORT_LABELS = { bus: "Bus", train: "Train", mix: "Mix of both" };
@@ -116,7 +118,14 @@ export function TripForm({
         });
         return;
       }
-      setStatus({ kind: "done", result: data as PlanResponse });
+      setStatus({
+        kind: "done",
+        result: data as PlanResponse,
+        // The checked trip details go to the chat with each question.
+        trip: parsed.data,
+        // A new id for each plan gives the chat a fresh start.
+        planId: Date.now(),
+      });
       requestAnimationFrame(() =>
         resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
       );
@@ -146,7 +155,7 @@ export function TripForm({
             mode="single"
             options={options}
             selected={values.startCity || undefined}
-            placeholder="Type a city, e.g. Hubballi"
+            placeholder="Where are you starting from? Type any city"
             invalid={Boolean(errors.startCity)}
             describedBy={errors.startCity ? "startCity-error" : undefined}
             onPick={(city) => {
@@ -371,7 +380,16 @@ export function TripForm({
             {status.message}
           </p>
         )}
-        {status.kind === "done" && <TripPlan result={status.result} />}
+        {status.kind === "done" && (
+          <div className="space-y-6">
+            <TripPlan result={status.result} />
+            <TripChat
+              key={status.planId}
+              trip={status.trip}
+              plan={status.result.plan}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
