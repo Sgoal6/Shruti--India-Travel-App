@@ -1,5 +1,6 @@
-import { QuoteButton } from "@/components/quote-button";
 import { Rangoli } from "@/components/rangoli";
+import { TripForm } from "@/components/trip-form";
+import { getPlaces } from "@/lib/trip-data";
 
 type ChangelogEntry = {
   milestone: string;
@@ -9,6 +10,18 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "M1",
+    title: "Day-by-day trip planner",
+    changes: [
+      "Trip form: start city, places, days, travellers, month, transport, budget, food and interests",
+      "Gemini writes a day-by-day plan in a fixed, checked shape (POST /api/plan)",
+      "Travel times and seasons come from data/*.json for 10 South India places, never from the AI's memory",
+      "Budget table with estimated ranges; the total and fits / tight / over are worked out in code",
+      "\"Share weather of the selected location\" shows typical weather for the month, from the data",
+      "Removed the \"Give me a quote\" button; /api/health checks the Gemini key",
+    ],
+  },
   {
     milestone: "M0",
     title: "Placeholder app live",
@@ -33,7 +46,7 @@ export default function Home() {
         <Rangoli className="absolute -right-20 -top-20 w-52 opacity-15 sm:-right-28 sm:-top-28 sm:w-80" />
       </div>
 
-      <div className="relative w-full max-w-xl text-center">
+      <div className="relative w-full max-w-2xl text-center">
         <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
           AI Developers Workshop
         </p>
@@ -43,11 +56,7 @@ export default function Home() {
         <p className="mt-4 text-lg text-white/75">
           A multi-agent assistant that plans realistic trips across India.
         </p>
-        <p className="mt-10 inline-block rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm backdrop-blur-sm">
-          Coming soon: your trip planner
-        </p>
-
-        <QuoteButton />
+        <TripForm places={getPlaces()} />
 
         <section aria-labelledby="changelog" className="mt-16 text-left">
           <h2

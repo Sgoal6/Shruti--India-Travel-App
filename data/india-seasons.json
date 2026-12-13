@@ -1,0 +1,195 @@
+{
+  "about": "Typical weather and a best/good/avoid rating for each month. Approximate values for planning, not forecasts. Temperatures in °C.",
+  "places": [
+    {
+      "name": "Hubballi",
+      "region": "Karnataka",
+      "note": "Plateau city and rail junction. Hot in April and May.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 16, "tempMaxC": 30, "rain": "low"},
+        {"month": "Feb", "rating": "good", "tempMinC": 18, "tempMaxC": 33, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 20, "tempMaxC": 36, "rain": "low"},
+        {"month": "Apr", "rating": "avoid", "tempMinC": 22, "tempMaxC": 37, "rain": "low"},
+        {"month": "May", "rating": "avoid", "tempMinC": 22, "tempMaxC": 36, "rain": "medium"},
+        {"month": "Jun", "rating": "good", "tempMinC": 21, "tempMaxC": 30, "rain": "high"},
+        {"month": "Jul", "rating": "good", "tempMinC": 21, "tempMaxC": 27, "rain": "high"},
+        {"month": "Aug", "rating": "good", "tempMinC": 20, "tempMaxC": 27, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 20, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 20, "tempMaxC": 30, "rain": "medium"},
+        {"month": "Nov", "rating": "best", "tempMinC": 18, "tempMaxC": 29, "rain": "low"},
+        {"month": "Dec", "rating": "best", "tempMinC": 16, "tempMaxC": 28, "rain": "low"}
+      ]
+    },
+    {
+      "name": "Bengaluru",
+      "region": "Karnataka",
+      "note": "Mild all year. Heaviest rain in September and October.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 15, "tempMaxC": 28, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 17, "tempMaxC": 31, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 19, "tempMaxC": 33, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 21, "tempMaxC": 34, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 21, "tempMaxC": 33, "rain": "medium"},
+        {"month": "Jun", "rating": "good", "tempMinC": 20, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Jul", "rating": "good", "tempMinC": 19, "tempMaxC": 28, "rain": "medium"},
+        {"month": "Aug", "rating": "good", "tempMinC": 19, "tempMaxC": 28, "rain": "medium"},
+        {"month": "Sep", "rating": "good", "tempMinC": 19, "tempMaxC": 28, "rain": "high"},
+        {"month": "Oct", "rating": "good", "tempMinC": 19, "tempMaxC": 28, "rain": "high"},
+        {"month": "Nov", "rating": "best", "tempMinC": 17, "tempMaxC": 27, "rain": "medium"},
+        {"month": "Dec", "rating": "best", "tempMinC": 15, "tempMaxC": 26, "rain": "low"}
+      ]
+    },
+    {
+      "name": "Mysuru",
+      "region": "Karnataka",
+      "note": "Palace city. October brings the Dasara festival and big crowds.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 16, "tempMaxC": 29, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 17, "tempMaxC": 32, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 20, "tempMaxC": 34, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 21, "tempMaxC": 34, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 21, "tempMaxC": 33, "rain": "medium"},
+        {"month": "Jun", "rating": "good", "tempMinC": 20, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Jul", "rating": "good", "tempMinC": 20, "tempMaxC": 28, "rain": "medium"},
+        {"month": "Aug", "rating": "good", "tempMinC": 20, "tempMaxC": 28, "rain": "medium"},
+        {"month": "Sep", "rating": "good", "tempMinC": 20, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Oct", "rating": "best", "tempMinC": 20, "tempMaxC": 29, "rain": "high"},
+        {"month": "Nov", "rating": "best", "tempMinC": 18, "tempMaxC": 28, "rain": "medium"},
+        {"month": "Dec", "rating": "best", "tempMinC": 16, "tempMaxC": 28, "rain": "low"}
+      ]
+    },
+    {
+      "name": "Goa",
+      "region": "Goa",
+      "note": "Beaches. In the June to September monsoon the sea is rough and many beach shacks close.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 20, "tempMaxC": 32, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 21, "tempMaxC": 32, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 23, "tempMaxC": 32, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 25, "tempMaxC": 33, "rain": "low"},
+        {"month": "May", "rating": "good", "tempMinC": 27, "tempMaxC": 33, "rain": "low"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 25, "tempMaxC": 30, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Sep", "rating": "avoid", "tempMinC": 24, "tempMaxC": 30, "rain": "high"},
+        {"month": "Oct", "rating": "good", "tempMinC": 24, "tempMaxC": 32, "rain": "medium"},
+        {"month": "Nov", "rating": "best", "tempMinC": 23, "tempMaxC": 33, "rain": "low"},
+        {"month": "Dec", "rating": "best", "tempMinC": 21, "tempMaxC": 33, "rain": "low"}
+      ]
+    },
+    {
+      "name": "Kochi",
+      "region": "Kerala",
+      "note": "Port city with Fort Kochi. Hot and humid from March to May. Train station: Ernakulam.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 24, "tempMaxC": 32, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 25, "tempMaxC": 33, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 26, "tempMaxC": 33, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 26, "tempMaxC": 32, "rain": "high"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 23, "tempMaxC": 29, "rain": "high"},
+        {"month": "Aug", "rating": "good", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "high"},
+        {"month": "Nov", "rating": "best", "tempMinC": 24, "tempMaxC": 31, "rain": "medium"},
+        {"month": "Dec", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"}
+      ]
+    },
+    {
+      "name": "Munnar",
+      "region": "Kerala",
+      "note": "Hill station with tea gardens, about 1,500 m up. Cool all year. Eravikulam National Park usually closes in Feb–Mar for the Nilgiri tahr calving season.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 10, "tempMaxC": 23, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 11, "tempMaxC": 24, "rain": "low"},
+        {"month": "Mar", "rating": "best", "tempMinC": 13, "tempMaxC": 25, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 15, "tempMaxC": 25, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 15, "tempMaxC": 24, "rain": "medium"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 14, "tempMaxC": 21, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 14, "tempMaxC": 20, "rain": "high"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 14, "tempMaxC": 20, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 14, "tempMaxC": 21, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 14, "tempMaxC": 21, "rain": "high"},
+        {"month": "Nov", "rating": "good", "tempMinC": 13, "tempMaxC": 21, "rain": "medium"},
+        {"month": "Dec", "rating": "best", "tempMinC": 11, "tempMaxC": 21, "rain": "low"}
+      ]
+    },
+    {
+      "name": "Alleppey",
+      "region": "Kerala",
+      "note": "Backwaters and houseboats. Hot and humid from March to May. Also called Alappuzha.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 24, "tempMaxC": 32, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 25, "tempMaxC": 33, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 26, "tempMaxC": 33, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 26, "tempMaxC": 32, "rain": "high"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 23, "tempMaxC": 29, "rain": "high"},
+        {"month": "Aug", "rating": "good", "tempMinC": 24, "tempMaxC": 29, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "high"},
+        {"month": "Nov", "rating": "best", "tempMinC": 24, "tempMaxC": 31, "rain": "medium"},
+        {"month": "Dec", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"}
+      ]
+    },
+    {
+      "name": "Thekkady",
+      "region": "Kerala",
+      "note": "Periyar wildlife reserve and spice gardens, about 900 m up. No railway station.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 15, "tempMaxC": 29, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 16, "tempMaxC": 30, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 18, "tempMaxC": 31, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 19, "tempMaxC": 31, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 19, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 18, "tempMaxC": 25, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 18, "tempMaxC": 24, "rain": "high"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 18, "tempMaxC": 25, "rain": "high"},
+        {"month": "Sep", "rating": "good", "tempMinC": 18, "tempMaxC": 26, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 18, "tempMaxC": 27, "rain": "high"},
+        {"month": "Nov", "rating": "best", "tempMinC": 17, "tempMaxC": 27, "rain": "medium"},
+        {"month": "Dec", "rating": "best", "tempMinC": 16, "tempMaxC": 27, "rain": "low"}
+      ]
+    },
+    {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala",
+      "note": "Kerala's capital, temples and museums. Hot and humid from March to May.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 24, "tempMaxC": 32, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 25, "tempMaxC": 33, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 26, "tempMaxC": 33, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 25, "tempMaxC": 32, "rain": "medium"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 24, "tempMaxC": 30, "rain": "high"},
+        {"month": "Jul", "rating": "good", "tempMinC": 24, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Aug", "rating": "good", "tempMinC": 24, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Sep", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "high"},
+        {"month": "Nov", "rating": "best", "tempMinC": 23, "tempMaxC": 30, "rain": "high"},
+        {"month": "Dec", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"}
+      ]
+    },
+    {
+      "name": "Kovalam",
+      "region": "Kerala",
+      "note": "Beach town near Thiruvananthapuram. Sea is rough in the June to August monsoon.",
+      "months": [
+        {"month": "Jan", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"},
+        {"month": "Feb", "rating": "best", "tempMinC": 24, "tempMaxC": 32, "rain": "low"},
+        {"month": "Mar", "rating": "good", "tempMinC": 25, "tempMaxC": 33, "rain": "low"},
+        {"month": "Apr", "rating": "good", "tempMinC": 26, "tempMaxC": 33, "rain": "medium"},
+        {"month": "May", "rating": "good", "tempMinC": 25, "tempMaxC": 32, "rain": "medium"},
+        {"month": "Jun", "rating": "avoid", "tempMinC": 24, "tempMaxC": 30, "rain": "high"},
+        {"month": "Jul", "rating": "avoid", "tempMinC": 24, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Aug", "rating": "avoid", "tempMinC": 24, "tempMaxC": 29, "rain": "medium"},
+        {"month": "Sep", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "medium"},
+        {"month": "Oct", "rating": "good", "tempMinC": 24, "tempMaxC": 30, "rain": "high"},
+        {"month": "Nov", "rating": "best", "tempMinC": 23, "tempMaxC": 30, "rain": "high"},
+        {"month": "Dec", "rating": "best", "tempMinC": 23, "tempMaxC": 31, "rain": "low"}
+      ]
+    }
+  ]
+}

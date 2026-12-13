@@ -48,8 +48,8 @@ flowchart LR
    ```bash
    npm run dev
    ```
-5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner: Coming soon: your trip planner**.
-   Click **✨ Give me a quote**. A quote with **✓ Gemini is connected** means your key works.
+5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner** with a **Plan your trip** form.
+   Open [http://localhost:3000/api/health](http://localhost:3000/api/health). `"ok": true` means your key works.
 
 ### Put it online
 
@@ -69,7 +69,7 @@ From now on, every push to `main` redeploys automatically.
 - [ ] The project is in **your own** GitHub repo, and `.env.local` is **not** in it
 - [ ] Your `.vercel.app` link loads the same page from a phone or another browser
 - [ ] `GOOGLE_GENERATIVE_AI_API_KEY` is set in Vercel → Settings → Environment Variables
-- [ ] **Give me a quote** works on your live link
+- [ ] `/api/health` shows `"ok": true` on your live link
 - [ ] You posted your live link in the cohort chat
 
 ---
@@ -105,19 +105,24 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page: placeholder, quote button, changelog
+│   ├── page.tsx              # The home page: trip form, changelog
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
-│       └── quote/route.ts    # POST /api/quote: asks Gemini for a quote (server only)
+│       └── plan/route.ts     # POST /api/plan: asks Gemini for a trip plan (server only)
 ├── components/
-│   ├── quote-button.tsx      # "Give me a quote" button (runs in the browser)
+│   ├── trip-form.tsx         # The trip form (runs in the browser)
+│   ├── trip-plan.tsx         # Shows the day-by-day plan and budget
+│   ├── weather-button.tsx    # "Share weather of the selected location" button
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
-│   └── gemini-errors.ts      # Friendly messages for key and model problems
-├── data/                     # Reference data: travel times and seasons (from M1)
+│   ├── gemini-errors.ts      # Friendly messages for key and model problems
+│   ├── months.ts             # Jan–Dec, shared by the form, the API and the data
+│   ├── trip-data.ts          # Reads and checks data/*.json (server only)
+│   └── trip-schema.ts        # Zod rules for the trip form and the AI's plan
+├── data/                     # Reference data: travel times and seasons (see data/README.md)
 ├── docs/
 │   ├── spec-template.md      # One-page spec: copy it for every new feature
 │   ├── specs/                # Your specs live here (README.md explains how)
@@ -143,32 +148,41 @@ ai-app-starter/
 
 ## Checking the Gemini connection
 
-Two ways to check that your key works, so a problem shows up now and not halfway through M1. Both use the model in `lib/model.ts` (`gemini-3.5-flash-lite`).
-
-**✨ Give me a quote** (on the home page): the friendly way. The button calls `POST /api/quote` on your own server, which asks Gemini for a short travel quote. Your browser never sees the key.
-
-```mermaid
-sequenceDiagram
-  participant B as 🌐 Browser
-  participant S as 🔒 /api/quote (server)
-  participant G as ✨ Gemini
-  B->>S: POST /api/quote
-  S->>G: "Give me a quote" + API key
-  G-->>S: quote
-  S-->>B: { quote }
-```
-
-**`/api/health`**: the technical way. Open it in the browser to see a JSON report.
+Open **`/api/health`** in the browser to see a JSON report. It makes one tiny call to the model in `lib/model.ts` (`gemini-3.5-flash-lite`).
 
 | What you see | Meaning |
 | --- | --- |
-| A quote, or `"ok": true` | Key works 🎉 |
+| `"ok": true` | Key works 🎉 |
 | "... is not set" | No key found. Check `.env.local` (then restart `npm run dev`) or Vercel's env variables (then redeploy) |
 | "Gemini rejected the API key" | Key is wrong or was deleted. Paste it again from Google AI Studio |
 | "Gemini doesn't recognise the model" | The model ID in `lib/model.ts` is wrong or retired |
 | "rate limit or quota reached" | Too many calls. Wait a minute |
 
-> Each quote and each visit to `/api/health` is a real (small) Gemini call that counts against your quota, so don't share your link with a crowd until you add limits.
+> Each trip plan and each visit to `/api/health` is a real Gemini call that counts against your quota, so don't share your link with a crowd until you add limits. The weather button makes no AI call.
+
+## How the trip planner works (M1)
+
+Fill in the form and press **🧭 Plan my trip**. The browser checks the form first, then sends it to your own server. Your browser never sees the key.
+
+```mermaid
+sequenceDiagram
+  participant B as 🌐 Browser (form)
+  participant S as 🔒 /api/plan (server)
+  participant D as 📄 data/*.json
+  participant G as ✨ Gemini
+  B->>S: POST /api/plan (trip details)
+  S->>S: Check the details (Zod)
+  S->>D: Travel times and seasons for these places
+  S->>G: Trip + data + API key
+  G-->>S: Plan in a fixed shape (checked with Zod)
+  S->>S: Add up the budget, fits / tight / over
+  S-->>B: { plan, budget }
+```
+
+- **Travel times and seasons** come only from `data/*.json`. If a route isn't there, the plan says "check locally" instead of guessing.
+- **Costs** are AI estimates, shown as ranges and labelled "Estimates". The total and the fits / tight / over verdict are worked out in code.
+- **🌤️ Share weather of the selected location** shows typical weather for the chosen places and month, straight from `data/india-seasons.json`. It's not a live forecast.
+- **Places:** the planner knows 10 South India places. To add more, see [`data/README.md`](data/README.md).
 
 ## Working with AI coding assistants
 

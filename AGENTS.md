@@ -47,7 +47,7 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 - `npm run build`: production build (must pass with no key)
 - `npm run lint`: ESLint
 - `GET /api/health`: checks the Gemini key with one tiny call
-- `POST /api/quote`: asks Gemini for a short travel quote (used by the home page's "Give me a quote" button)
+- `POST /api/plan`: takes a trip request and returns a day-by-day plan with a budget (used by the home page's trip form). Each call is a real Gemini call
 
 <!-- BEGIN:nextjs-agent-rules -->
 
