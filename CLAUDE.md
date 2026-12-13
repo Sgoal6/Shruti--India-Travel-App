@@ -49,3 +49,4 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 - `GET /api/health`: checks the Gemini key with one tiny call
 - `POST /api/plan`: takes a trip request and returns a day-by-day plan with a budget (used by the home page's trip form). Four agents in `lib/agents/` (season, logistics, budget, culture) run in parallel, then a composer builds the itinerary: each plan is 5 real Gemini calls
 - `POST /api/chat`: takes the chat messages, the trip and its plan, and streams an answer (used by the chat under the plan). Each question is a real Gemini call
+- `GET /api/rates?to=USD`: the exchange rate from rupees for the budget table's currency menu (Frankfurter API, European Central Bank rates; no key, no Gemini call)

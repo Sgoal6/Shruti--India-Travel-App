@@ -111,11 +111,13 @@ ai-app-starter/
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
 │       ├── plan/route.ts     # POST /api/plan: asks Gemini for a trip plan (server only)
+│       ├── rates/route.ts    # GET /api/rates: exchange rate for the budget table (no AI)
 │       └── chat/route.ts     # POST /api/chat: streams answers about the plan (server only)
 ├── components/
 │   ├── trip-form.tsx         # The trip form (runs in the browser)
 │   ├── place-search.tsx      # Search box with suggestions for picking places
 │   ├── trip-plan.tsx         # Shows the day-by-day plan and budget
+│   ├── budget-currency.tsx   # Budget table with the "Show costs also in" menu
 │   ├── trip-chat.tsx         # Chat under the plan for follow-up questions
 │   ├── weather-button.tsx    # "Share weather of the selected location" button
 │   └── photo-background.tsx  # Fading photos of India behind the page
@@ -129,6 +131,8 @@ ai-app-starter/
 │   │   └── shared.ts         #   trip details, data rows and the Gemini helper
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
 │   ├── backgrounds.ts        # Background photos and their credits
+│   ├── currency.ts           # The Frankfurter exchange-rate call (server only)
+│   ├── currencies.ts         # The budget menu's currencies
 │   ├── chat-tools.ts         # Look-ups the chat can use: travel time, weather, currency (server only)
 │   ├── gemini-errors.ts      # Friendly messages for key and model problems
 │   ├── months.ts             # Jan–Dec, shared by the form, the API and the data
@@ -209,6 +213,7 @@ flowchart TD
 - **Seasons and weather** come from the place's climate region in `data/india-climate-regions.json`.
 - **Costs** are AI estimates from the budget agent, shown as ranges and labelled "Estimates". The total and the fits / tight / over verdict are worked out in code.
 - **Festivals** are named without dates and always say "check dates locally".
+- **💱 Budget in your currency:** under the budget table, pick a currency in **Show costs also in** (US dollars, euros, British pounds, Australian, Canadian or Singapore dollars, Swiss francs or Japanese yen). Every item, the total and your budget then also show in that currency, rounded to whole numbers. The rate comes from `GET /api/rates`, which asks the free [Frankfurter API](https://frankfurter.dev) for the European Central Bank reference rate (updated once each working day, cached for an hour, no key). Code does the converting, not the AI, so switching currency makes no Gemini call. The amounts are labelled as estimates with the rate date, because banks, cards and exchange counters charge more. If the rate service is down, a short message appears and the rupee budget stays as it is.
 - **🌤️ Share weather of the selected location** shows typical weather for the chosen places and month, from the climate regions. It's not a live forecast.
 - **To add a place or fix a travel time,** see [`data/README.md`](data/README.md).
 

@@ -12,6 +12,16 @@ type ChangelogEntry = {
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
   {
+    milestone: "M4b",
+    title: "See the budget in your own currency",
+    changes: [
+      "\"Show costs also in\" menu under the budget: US dollars, euros, pounds and 5 more",
+      "Every item, the total and your budget shown in that currency, rounded to whole numbers",
+      "European Central Bank rates from the free Frankfurter API (GET /api/rates), labelled as estimates with the rate date",
+      "No AI call when you switch currency; a short message if the rate service is down",
+    ],
+  },
+  {
     milestone: "M4",
     title: "A team of AI specialists plans each trip",
     changes: [

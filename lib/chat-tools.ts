@@ -2,6 +2,7 @@ import "server-only";
 
 import { tool } from "ai";
 import { z } from "zod";
+import { estimateLabel, fetchRates, roundAmount } from "@/lib/currency";
 import { MONTHS } from "@/lib/months";
 import {
   getMonthWeather,
@@ -24,10 +25,6 @@ const SOURCE_LABEL = {
 const notInData = (place: string) =>
   `"${place}" isn't in the app's place list, so there's no data for it. Say "check locally".`;
 
-/** Free exchange rates from the European Central Bank. No key needed. */
-const FRANKFURTER_URL = "https://api.frankfurter.dev/v1/latest";
-const RATES_TIMEOUT_MS = 5_000;
-const RATES_CACHE_SECONDS = 60 * 60; // the rates change once each working day
 const MAX_AMOUNT = 100_000_000; // ₹10 crore
 
 const currencyCode = z
@@ -35,19 +32,8 @@ const currencyCode = z
   .regex(/^[A-Za-z]{3}$/, "Use a 3-letter currency code")
   .describe('3-letter currency code, e.g. "INR", "USD", "EUR"');
 
-/** The part of Frankfurter's reply we use; checked before it's trusted. */
-const FrankfurterReplySchema = z.object({
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  rates: z.record(z.string(), z.number().nonnegative()),
-});
-
 const RATES_UNAVAILABLE =
   "Couldn't get exchange rates right now; try again later. Say so, and don't guess a rate.";
-
-/** Whole numbers, except amounts under 1, which keep 2 decimal places so they don't show as 0. */
-function roundAmount(value: number): number {
-  return value >= 1 ? Math.round(value) : Math.round(value * 100) / 100;
-}
 
 function cantConvert(from: string, to: string[]): string {
   return `The exchange-rate service can't convert ${from} to ${to.join(", ")}: it covers only about 30 currencies, from the European Central Bank, and at least one of these isn't among them. Say so, and don't guess a rate.`;
@@ -140,28 +126,18 @@ export const chatTools = {
         return { found: false, message: `The amount is already in ${from}; there's nothing to convert.` };
       }
 
-      const url = `${FRANKFURTER_URL}?${new URLSearchParams({ amount: String(amount), base: from, symbols: to.join(",") })}`;
-      let response: Response;
-      try {
-        response = await fetch(url, {
-          signal: AbortSignal.timeout(RATES_TIMEOUT_MS),
-          next: { revalidate: RATES_CACHE_SECONDS },
-        });
-      } catch {
-        return { found: false, message: RATES_UNAVAILABLE }; // timeout or network error
+      const result = await fetchRates(amount, from, to);
+      if (!result.ok) {
+        return {
+          found: false,
+          message: result.reason === "unsupported" ? cantConvert(from, to) : RATES_UNAVAILABLE,
+        };
       }
-      if (response.status === 404 || response.status === 422) {
-        return { found: false, message: cantConvert(from, to) };
-      }
-      if (!response.ok) return { found: false, message: RATES_UNAVAILABLE };
-
-      const reply = FrankfurterReplySchema.safeParse(await response.json().catch(() => null));
-      if (!reply.success) return { found: false, message: RATES_UNAVAILABLE };
 
       const converted = to
-        .filter((code) => code in reply.data.rates)
-        .map((code) => ({ currency: code, amount: roundAmount(reply.data.rates[code]) }));
-      const missing = to.filter((code) => !(code in reply.data.rates));
+        .filter((code) => code in result.rates)
+        .map((code) => ({ currency: code, amount: roundAmount(result.rates[code]) }));
+      const missing = to.filter((code) => !(code in result.rates));
       if (converted.length === 0) return { found: false, message: cantConvert(from, missing) };
 
       return {
@@ -170,8 +146,8 @@ export const chatTools = {
         base: from,
         converted,
         ...(missing.length > 0 && { notConverted: cantConvert(from, missing) }),
-        rateDate: reply.data.date,
-        label: `Estimate: European Central Bank rate from ${reply.data.date}. Banks, cards and exchange counters charge more.`,
+        rateDate: result.date,
+        label: estimateLabel(result.date),
       };
     },
   }),

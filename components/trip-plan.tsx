@@ -1,8 +1,9 @@
-import type { BudgetSummary, PlanResponse } from "@/lib/trip-schema";
+import { BudgetSection } from "@/components/budget-currency";
+import type { PlanResponse } from "@/lib/trip-schema";
 
 /**
- * Shows a finished plan: one card per day, then the budget table and tips.
- * Display only: no state and no data fetching.
+ * Shows a finished plan: one card per day, then the budget table (with its
+ * currency menu, see budget-currency.tsx) and tips. No state of its own.
  */
 export function TripPlan({ result }: { result: PlanResponse }) {
   const { plan, budget, model } = result;
@@ -59,56 +60,7 @@ export function TripPlan({ result }: { result: PlanResponse }) {
         </ol>
       </section>
 
-      <section
-        aria-labelledby="plan-budget"
-        className="rounded-xl border border-white/15 bg-slate-950/40 p-5 backdrop-blur-sm"
-      >
-        <h2 id="plan-budget" className="text-xl font-semibold">
-          Budget{" "}
-          <span className="align-middle rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-white/80">
-            Estimates
-          </span>
-        </h2>
-        <p className="mt-1 text-xs text-white/60">
-          Rough ranges for the whole group. Check real fares and prices before
-          you book.
-        </p>
-
-        <table className="mt-4 w-full text-sm">
-          <thead>
-            <tr className="border-b border-white/15 text-left text-white/60">
-              <th scope="col" className="py-2 font-medium">
-                Item
-              </th>
-              <th scope="col" className="py-2 text-right font-medium">
-                Estimate
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {plan.budget.map((item) => (
-              <tr key={item.item} className="border-b border-white/10">
-                <td className="py-2 pr-3 text-white/85">{item.item}</td>
-                <td className="whitespace-nowrap py-2 text-right tabular-nums">
-                  {rupeeRange(item.minInr, item.maxInr)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr className="font-semibold">
-              <th scope="row" className="pt-3 text-left">
-                Total
-              </th>
-              <td className="whitespace-nowrap pt-3 text-right tabular-nums">
-                {rupeeRange(budget.totalMinInr, budget.totalMaxInr)}
-              </td>
-            </tr>
-          </tfoot>
-        </table>
-
-        <BudgetFit budget={budget} />
-      </section>
+      <BudgetSection items={plan.budget} budget={budget} />
 
       {plan.tips.length > 0 && (
         <section
@@ -132,41 +84,6 @@ export function TripPlan({ result }: { result: PlanResponse }) {
       </p>
     </div>
   );
-}
-
-/** One line saying whether the estimate fits the budget. */
-function BudgetFit({ budget }: { budget: BudgetSummary }) {
-  const range = rupeeRange(budget.totalMinInr, budget.totalMaxInr);
-  const yours = rupees(budget.budgetInr);
-
-  const { style, text } = {
-    fits: {
-      style: "border-emerald-300/30 bg-emerald-950/50 text-emerald-100",
-      text: `✅ Fits your budget: ${range} is within ${yours}.`,
-    },
-    tight: {
-      style: "border-amber-300/30 bg-amber-950/50 text-amber-100",
-      text: `⚠️ Tight: ${range} may go over your ${yours}. Choose cheaper stays or transport to stay within it.`,
-    },
-    over: {
-      style: "border-rose-300/30 bg-rose-950/50 text-rose-100",
-      text: `❌ Over budget: even the low estimate (${rupees(budget.totalMinInr)}) is above your ${yours}.`,
-    },
-  }[budget.fit];
-
-  return (
-    <p className={`mt-4 rounded-lg border p-3 text-sm ${style}`}>{text}</p>
-  );
-}
-
-function rupees(amount: number) {
-  return `₹${amount.toLocaleString("en-IN")}`;
-}
-
-function rupeeRange(min: number, max: number) {
-  return min === max
-    ? rupees(min)
-    : `₹${min.toLocaleString("en-IN")}–${max.toLocaleString("en-IN")}`;
 }
 
 /** How each journey's travel time was worked out. */
