@@ -12,6 +12,16 @@ type ChangelogEntry = {
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
   {
+    milestone: "M4",
+    title: "A team of AI specialists plans each trip",
+    changes: [
+      "Four agents work on your plan at the same time: season (weather and packing), logistics (route and journeys), budget (costs and ways to save) and culture (food, sights and customs)",
+      "A composer puts their advice together into one day-by-day plan, in the same layout as before",
+      "If a specialist doesn't answer, you still get a plan, with a tip saying which part is simpler",
+      "Travel times and weather still come from the app's data; festivals say \"check dates locally\"",
+    ],
+  },
+  {
     milestone: "M3b",
     title: "Convert prices into other currencies",
     changes: [

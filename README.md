@@ -120,6 +120,13 @@ ai-app-starter/
 │   ├── weather-button.tsx    # "Share weather of the selected location" button
 │   └── photo-background.tsx  # Fading photos of India behind the page
 ├── lib/
+│   ├── agents/               # The planner's specialists (server only):
+│   │   ├── season.ts         #   weather advice and packing for the month
+│   │   ├── logistics.ts      #   route, nights and journeys (times added from data)
+│   │   ├── budget.ts         #   ₹ cost ranges, ways to save, and the total
+│   │   ├── culture.ts        #   food, sights and customs
+│   │   ├── composer.ts       #   puts the four together into one itinerary
+│   │   └── shared.ts         #   trip details, data rows and the Gemini helper
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
 │   ├── backgrounds.ts        # Background photos and their credits
 │   ├── chat-tools.ts         # Look-ups the chat can use: travel time, weather, currency (server only)
@@ -165,7 +172,7 @@ Open **`/api/health`** in the browser to see a JSON report. It makes one tiny ca
 | "Gemini doesn't recognise the model" | The model ID in `lib/model.ts` is wrong or retired |
 | "rate limit or quota reached" | Too many calls. Wait a minute |
 
-> Each trip plan, each chat question and each visit to `/api/health` is a real Gemini call that counts against your quota, so don't share your link with a crowd until you add limits. The weather button makes no AI call.
+> Each trip plan (5 Gemini calls: four specialists and the composer), each chat question and each visit to `/api/health` is a real Gemini call that counts against your quota, so don't share your link with a crowd until you add limits. The weather button makes no AI call.
 
 ## Background photos (M2)
 
@@ -175,30 +182,33 @@ The home page fades between 4 photos of India: houseboats and coconut palms on t
 - **To swap a photo:** find one on Wikimedia Commons with a free licence, download a ~1600 px wide copy into `public/backgrounds/`, and update its entry (file, size, description, photographer, licence, link) in `lib/backgrounds.ts`. The credits update automatically.
 - Don't use photos from Google Images or other sites unless you know you're allowed to: most photos online are copyrighted.
 
-## How the trip planner works (M1)
+## How the trip planner works (M1, M4)
 
 Fill in the form and press **🧭 Plan my trip**. The browser checks the form first, then sends it to your own server. Your browser never sees the key.
 
+Since M4, four specialist **agents** in `lib/agents/` work on the plan at the same time, each a separate Gemini call that returns a typed, Zod-checked object. A **composer** then puts their advice together into one itinerary.
+
 ```mermaid
-sequenceDiagram
-  participant B as 🌐 Browser (form)
-  participant S as 🔒 /api/plan (server)
-  participant D as 📄 data/*.json
-  participant G as ✨ Gemini
-  B->>S: POST /api/plan (trip details)
-  S->>S: Check the details (Zod)
-  S->>D: Weather and travel times for these places
-  S->>G: Trip + data + API key
-  G-->>S: Plan in a fixed shape (checked with Zod), journeys without times
-  S->>D: Travel time for each journey
-  S->>S: Add up the budget, fits / tight / over
-  S-->>B: { plan, budget }
+flowchart TD
+  B["🌐 Browser: trip form"] -->|POST /api/plan| S["🔒 Server: check the form (Zod), look up data/*.json"]
+  S --> SE["🌤️ Season: weather advice, packing"]
+  S --> LO["🧭 Logistics: route, nights, journeys"]
+  S --> BU["💰 Budget: ₹ ranges, ways to save"]
+  S --> CU["🍛 Culture: food, sights, customs"]
+  SE & LO & BU & CU -->|Promise.all| C["✍️ Composer: one day-by-day itinerary"]
+  C --> F["🔒 Code: travel times from data, budget total, fits / tight / over"]
+  F -->|"{ plan, budget }"| B
 ```
+
+- **If a specialist fails** (an error, an odd reply, or more than 20 seconds), the plan still comes back: the composer does that part itself, and the first tip says which part is simpler this time. Only if the composer fails do you see an error and a "try again" message.
+- **The composer can't change the route or the budget:** code copies the logistics agent's journeys and the budget agent's items into the plan.
+- **Timing:** the specialists run together (up to 20 s each), then the composer (up to 30 s), within Vercel's 60-second limit.
 
 - **Places:** type in the search boxes to pick from 187 cities and tourist places across India. Other names work too (Cochin, Bangalore, Trichy). Places that aren't in the list can't be picked.
 - **Travel times never come from the AI.** Gemini only chooses each journey (from, to, mode); code then adds the time from `data/india-travel-times.json` ("from timetable data") or estimates it from the distance ("estimated from distance"). If neither works, the plan says "check locally".
 - **Seasons and weather** come from the place's climate region in `data/india-climate-regions.json`.
-- **Costs** are AI estimates, shown as ranges and labelled "Estimates". The total and the fits / tight / over verdict are worked out in code.
+- **Costs** are AI estimates from the budget agent, shown as ranges and labelled "Estimates". The total and the fits / tight / over verdict are worked out in code.
+- **Festivals** are named without dates and always say "check dates locally".
 - **🌤️ Share weather of the selected location** shows typical weather for the chosen places and month, from the climate regions. It's not a live forecast.
 - **To add a place or fix a travel time,** see [`data/README.md`](data/README.md).
 
