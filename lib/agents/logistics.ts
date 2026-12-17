@@ -3,14 +3,11 @@ import "server-only";
 import { z } from "zod";
 import {
   getTravelTime,
+  hasAirport,
   resolvePlaceName,
   type TravelMode,
 } from "@/lib/trip-data";
-import {
-  MAX_DAYS,
-  MAX_DESTINATIONS,
-  type TripRequest,
-} from "@/lib/trip-schema";
+import { TRAVEL_MODES, type TripRequest } from "@/lib/trip-schema";
 import {
   askGemini,
   describeTrip,
@@ -25,23 +22,20 @@ import {
  * mode if Gemini picked one that doesn't exist, and attaches the time.
  */
 
-const MODES = ["train", "bus", "road"] as const;
-
-/** Journeys longer than this (from the data) run overnight. */
+/** Journeys longer than this (from the data) run overnight; flights never do. */
 const OVERNIGHT_HOURS = 10;
 
 const LegReplySchema = z.object({
   from: z.string().max(80).describe("Exact place name from the travel-time table"),
   to: z.string().max(80).describe("Exact place name from the travel-time table"),
-  mode: z.enum(MODES).describe("A mode the travel-time table lists for this journey"),
-  overnight: z.boolean().describe("True if this journey runs overnight"),
+  mode: z.enum(TRAVEL_MODES).describe("A mode the travel-time table lists for this journey"),
+  overnight: z.boolean().describe("True if this journey runs overnight (never for a flight)"),
 });
 
 /** What Gemini must return. */
 const LogisticsReplySchema = z.object({
   order: z
     .array(z.string().max(80))
-    .max(MAX_DESTINATIONS)
     .describe("The places to visit, in the order to visit them"),
   days: z
     .array(
@@ -60,8 +54,7 @@ const LogisticsReplySchema = z.object({
           .max(150)
           .describe("How full the day is, e.g. \"travel day: keep sightseeing light\""),
       }),
-    )
-    .max(MAX_DAYS),
+    ),
   notes: z
     .array(z.string().max(200))
     .max(4)
@@ -93,13 +86,27 @@ Rules:
 - Use only exact place names and modes from the travel-time table. Prefer the traveller's way of getting around; if a journey has no train, use bus or road.
 - Never write a travel time: the app adds every time from its own data. Use the table only to keep days realistic: travel plus sightseeing must fit in the day, a journey longer than about 10 hours should be overnight, and order places to avoid going back and forth.
 - For the long journeys from and to the start city, prefer the traveller's way of getting around: start (and end) at the place to visit that is easiest to reach that way, then go on by road. Avoid bus journeys longer than about 12 hours when there are elders or children.
+- Flights (only if the traveller chose them, and only where the table lists a flight): fly the long journeys, as a rough guide when going by train or road would take more than about 6 hours. Use train or road for short hops. A place without an airport is reached by road or train from a nearby place that has one: for example, from Alleppey (no airport) to Goa, go Alleppey → Kochi by road, then Kochi → Goa by flight, both on the same day. Don't put anyone on a train or bus longer than about 10 hours when a flight from a nearby airport would do. Flights are never overnight: a flight from the start city is on the morning of Day 1 (Day 1's sleepAt is the first place they stay), and the flight home is on the last day (the last day's sleepAt is the start city). On a flight day, keep sightseeing light.
 - Plan gentle days when there are elders or children.`;
+
+/** Which places in the trip can be flown to, from the app's data. */
+function airportLines(trip: TripRequest): string {
+  const places = [trip.startCity, ...trip.destinations];
+  const yes = places.filter(hasAirport);
+  const no = places.filter((p) => !hasAirport(p));
+  return `Airports (from the app's data): ${yes.join(", ") || "none"} have one; ${no.join(", ") || "none"} don't.`;
+}
 
 /** Modes to try, best first, when Gemini picks one the data doesn't have. */
 function modePreference(trip: TripRequest, picked: TravelMode): TravelMode[] {
+  if (trip.transport === "flight") {
+    const preferred: TravelMode[] = ["flight", "train", "road", "bus"];
+    return [picked, ...preferred.filter((m) => m !== picked)];
+  }
+  // Flights only when the traveller chose them.
   const preferred: TravelMode[] =
     trip.transport === "bus" ? ["bus", "road", "train"] : ["train", "bus", "road"];
-  return [picked, ...preferred.filter((m) => m !== picked)];
+  return picked === "flight" ? preferred : [picked, ...preferred.filter((m) => m !== picked)];
 }
 
 /** Checks one journey against the data and attaches its time. */
@@ -117,7 +124,7 @@ function checkLeg(
         from,
         to,
         mode,
-        overnight: leg.overnight || time.hoursMax > OVERNIGHT_HOURS,
+        overnight: mode !== "flight" && (leg.overnight || time.hoursMax > OVERNIGHT_HOURS),
         hours:
           time.hoursMin === time.hoursMax
             ? `${time.hoursMin} h`
@@ -141,7 +148,7 @@ export async function runLogisticsAgent(
 Travel-time table (worked out by the app from its data; each journey works both ways; a mode that isn't listed isn't possible):
 ${routeLines(data)}
 
-Plan the route for exactly ${trip.days} days.`,
+${trip.transport === "flight" ? `${airportLines(trip)}\n\n` : ""}Plan the route for exactly ${trip.days} days.`,
   });
 
   if (reply.days.length !== trip.days) {

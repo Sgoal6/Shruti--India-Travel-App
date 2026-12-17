@@ -12,6 +12,16 @@ type ChangelogEntry = {
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
   {
+    milestone: "M5",
+    title: "Longer trips, more places, and flights",
+    changes: [
+      "No limit on days or places: type any number of days and pick as many places as you like",
+      "New \"Flights for long journeys\" choice: flies the long journeys, with road or train for short hops and places without an airport",
+      "Flight times come from the app's data (distance plus airport time, \"door to door\"), never from the AI; flights are their own budget item",
+      "A friendly \"plan fewer days\" message if a trip is too long to plan in one go, and a clearer one when Gemini is busy",
+    ],
+  },
+  {
     milestone: "M4b",
     title: "See the budget in your own currency",
     changes: [

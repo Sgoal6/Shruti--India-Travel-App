@@ -2,7 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { resolvePlaceName } from "@/lib/trip-data";
-import { MAX_DESTINATIONS, type TripRequest } from "@/lib/trip-schema";
+import type { TripRequest } from "@/lib/trip-schema";
 import { askGemini, describeTrip } from "@/lib/agents/shared";
 
 /**
@@ -26,8 +26,7 @@ const CultureReplySchema = z.object({
           .max(4)
           .describe("2–4 things to see or do there that match the interests and suit the group"),
       }),
-    )
-    .max(MAX_DESTINATIONS),
+    ),
   etiquette: z
     .array(z.string().max(200))
     .max(4)

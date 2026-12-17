@@ -22,5 +22,16 @@
   "roundToHours": 0.5,
   "minimumHours": 0.5,
   "trainNeedsStationAtBothEnds": true,
+  "flight": {
+    "about": "Flights are possible only between two places that both have an airport and are at least minimumKm apart. Time is the straight-line distance times detourFactor, divided by speedKmh, plus airportHours for getting to the airport, check-in, security, boarding and getting out at the other end. The total is then shown as a range using rangeFactor.",
+    "minimumKm": 300,
+    "detourFactor": 1.1,
+    "speedKmh": 650,
+    "airportHours": 3,
+    "rangeFactor": {
+      "low": 0.9,
+      "high": 1.15
+    }
+  },
   "hillRule": "For each end that is a hill place, the last hillSectionKm of straight-line distance (or less, if the trip is shorter) uses the hill detour factors and hill speeds; the rest of the trip uses the normal ones."
 }

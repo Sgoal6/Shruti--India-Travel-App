@@ -4,6 +4,7 @@ import { tool } from "ai";
 import { z } from "zod";
 import { estimateLabel, fetchRates, roundAmount } from "@/lib/currency";
 import { MONTHS } from "@/lib/months";
+import { TRAVEL_MODES } from "@/lib/trip-schema";
 import {
   getMonthWeather,
   getTravelTime,
@@ -47,8 +48,8 @@ export const chatTools = {
       from: z.string().min(1).max(80).describe("Where the journey starts, e.g. \"Munnar\""),
       to: z.string().min(1).max(80).describe("Where the journey ends, e.g. \"Thekkady\""),
       mode: z
-        .enum(["train", "bus", "road"])
-        .describe('"road" means a hired car or taxi'),
+        .enum(TRAVEL_MODES)
+        .describe('"road" means a hired car or taxi; "flight" needs an airport at both places'),
     }),
     execute: async ({ from, to, mode }) => {
       const a = resolvePlaceName(from);

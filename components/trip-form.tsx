@@ -10,8 +10,6 @@ import type { PlaceOption, Region } from "@/lib/trip-data";
 import {
   FOOD_OPTIONS,
   INTERESTS,
-  MAX_DAYS,
-  MAX_DESTINATIONS,
   TRANSPORT_OPTIONS,
   fieldErrors,
   tripRequestSchema,
@@ -50,7 +48,12 @@ type Status =
   | { kind: "done"; result: PlanResponse; trip: TripRequest; planId: number }
   | { kind: "error"; message: string };
 
-const TRANSPORT_LABELS = { bus: "Bus", train: "Train", mix: "Mix of both" };
+const TRANSPORT_LABELS = {
+  bus: "Bus",
+  train: "Train",
+  mix: "Mix of bus and train",
+  flight: "Flights for long journeys",
+};
 const FOOD_LABELS = {
   vegetarian: "Vegetarian",
   "non-vegetarian": "Non-vegetarian",
@@ -173,7 +176,7 @@ export function TripForm({
         </Field>
 
         <Field
-          label={`Places to visit (up to ${MAX_DESTINATIONS})`}
+          label="Places to visit"
           htmlFor="destinations"
           error={errors.destinations}
         >
@@ -207,12 +210,7 @@ export function TripForm({
             mode="multi"
             options={options}
             exclude={[values.startCity, ...values.destinations]}
-            disabled={values.destinations.length >= MAX_DESTINATIONS}
-            placeholder={
-              values.destinations.length >= MAX_DESTINATIONS
-                ? `You've picked ${MAX_DESTINATIONS} places`
-                : "Type a place, e.g. Munnar"
-            }
+            placeholder="Type a place, e.g. Munnar"
             invalid={Boolean(errors.destinations)}
             describedBy={errors.destinations ? "destinations-error" : undefined}
             onPick={(name) =>
@@ -223,7 +221,7 @@ export function TripForm({
 
         <div className="grid gap-5 sm:grid-cols-2">
           <Field
-            label={`Number of days (1–${MAX_DAYS})`}
+            label="Number of days"
             htmlFor="days"
             error={errors.days}
           >
@@ -232,7 +230,6 @@ export function TripForm({
               type="number"
               inputMode="numeric"
               min={1}
-              max={MAX_DAYS}
               value={values.days}
               onChange={(e) => update("days", e.target.value)}
               aria-invalid={Boolean(errors.days)}

@@ -17,10 +17,7 @@ export function hasGeminiKey() {
  * request details.
  */
 export function describeGeminiError(error: unknown) {
-  const status =
-    typeof error === "object" && error !== null && "statusCode" in error
-      ? Number((error as { statusCode?: number }).statusCode)
-      : undefined;
+  const status = statusOf(error) ?? statusOf(lastTry(error));
 
   if (status === 400 || status === 401 || status === 403) {
     return "Gemini rejected the API key. Check it in Google AI Studio and paste it again.";
@@ -31,5 +28,21 @@ export function describeGeminiError(error: unknown) {
   if (status === 429) {
     return "Gemini rate limit or quota reached. Wait a minute and try again.";
   }
+  if (status !== undefined && status >= 500) {
+    return "Gemini is busy or having trouble right now. Please try again in a minute.";
+  }
   return `Gemini call failed${status ? ` (HTTP ${status})` : ""}.`;
+}
+
+function statusOf(error: unknown): number | undefined {
+  return typeof error === "object" && error !== null && "statusCode" in error
+    ? Number((error as { statusCode?: number }).statusCode)
+    : undefined;
+}
+
+/** The AI SDK retries a busy Gemini, then wraps the last failure in a RetryError. */
+function lastTry(error: unknown): unknown {
+  return typeof error === "object" && error !== null && "lastError" in error
+    ? (error as { lastError?: unknown }).lastError
+    : undefined;
 }

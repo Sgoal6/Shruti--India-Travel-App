@@ -42,6 +42,7 @@ const PlaceSchema = z.object({
   lon: z.number().min(68).max(98),
   region: z.string().min(1),
   railway: z.boolean(),
+  airport: z.boolean(),
   hill: z.boolean(),
   aliases: z.array(z.string()),
   note: z.string().optional(),
@@ -50,7 +51,7 @@ const PlaceSchema = z.object({
 const RouteSchema = z.object({
   from: z.string().min(1),
   to: z.string().min(1),
-  mode: z.enum(["train", "bus", "road"]),
+  mode: z.enum(["train", "bus", "road", "flight"]),
   hoursMin: z.number().positive(),
   hoursMax: z.number().positive(),
 });
@@ -76,6 +77,14 @@ const RulesSchema = z.object({
   roundToHours: z.number().positive(),
   minimumHours: z.number().positive(),
   trainNeedsStationAtBothEnds: z.boolean(),
+  flight: z.object({
+    about: z.string(),
+    minimumKm: z.number().min(0),
+    detourFactor: z.number().positive(),
+    speedKmh: z.number().positive(),
+    airportHours: z.number().min(0),
+    rangeFactor: z.object({ low: z.number().positive(), high: z.number().positive() }),
+  }),
   hillRule: z.string(),
 });
 
@@ -128,6 +137,11 @@ for (const route of timetable) {
 
 // ---------------------------------------------------------------------------
 // Places and weather
+
+/** True if the place has its own airport with regular passenger flights. */
+export function hasAirport(placeName: string): boolean {
+  return placeByName.get(placeName)?.airport ?? false;
+}
 
 /** All places the planner knows, in data-file order. */
 export const PLACE_NAMES: string[] = places.map((place) => place.name);
@@ -231,6 +245,28 @@ export function getTravelTime(
     };
   }
 
+  const round = (h: number) =>
+    Math.max(rules.minimumHours, Math.round(h / rules.roundToHours) * rules.roundToHours);
+  const km = distanceKm(a, b);
+
+  if (mode === "flight") {
+    const noAirport = [a, b].filter((p) => !p.airport).map((p) => p.name);
+    if (noAirport.length > 0) {
+      return { available: false, reason: `no airport at ${noAirport.join(" or ")}` };
+    }
+    const f = rules.flight;
+    if (km < f.minimumKm) {
+      return { available: false, reason: `too close to fly (under ${f.minimumKm} km)` };
+    }
+    const hours = (km * f.detourFactor) / f.speedKmh + f.airportHours;
+    return {
+      available: true,
+      hoursMin: round(hours * f.rangeFactor.low),
+      hoursMax: round(hours * f.rangeFactor.high),
+      source: "estimate",
+    };
+  }
+
   if (mode === "train" && rules.trainNeedsStationAtBothEnds) {
     const noStation = [a, b].filter((p) => !p.railway).map((p) => p.name);
     if (noStation.length > 0) {
@@ -242,7 +278,6 @@ export function getTravelTime(
   }
 
   // The last stretch into each hill place is slower; the rest is normal.
-  const km = distanceKm(a, b);
   const hillKm = Math.min(km, rules.hillSectionKm * (Number(a.hill) + Number(b.hill)));
   const flatKm = km - hillKm;
   const { detourFactor: df, averageSpeedKmh: sp } = rules;
@@ -252,8 +287,6 @@ export function getTravelTime(
       : (flatKm * df.road) / sp[mode] +
         (hillKm * df.hillRoad) / (mode === "bus" ? sp.hillBus : sp.hillRoad);
 
-  const round = (h: number) =>
-    Math.max(rules.minimumHours, Math.round(h / rules.roundToHours) * rules.roundToHours);
   return {
     available: true,
     hoursMin: round(hours * rules.rangeFactor.low),
@@ -262,15 +295,45 @@ export function getTravelTime(
   };
 }
 
-const MODES: TravelMode[] = ["train", "bus", "road"];
+const GROUND_MODES: TravelMode[] = ["train", "bus", "road"];
+
+/** How many nearby places each place lists journeys to (besides the start city). */
+const NEAREST_PLACES = 5;
 
 /**
  * The data that matters for one trip: the weather row for every place in it
- * (in the chosen month), and the travel time for every pair of its places by
- * every mode that's possible.
+ * (in the chosen month), and travel times by every mode that's possible.
+ *
+ * The first name is the start city: it gets a journey to every place. Every
+ * other place gets journeys to its nearest few places, so the table grows
+ * with the number of places, not with every possible pair. Flights are
+ * listed only when the traveller chose them.
  */
-export function getTripContext(placeNames: string[], month: Month) {
+export function getTripContext(
+  placeNames: string[],
+  month: Month,
+  options: { flights?: boolean } = {},
+) {
   const unique = [...new Set(placeNames)];
+  const modes: TravelMode[] = options.flights ? [...GROUND_MODES, "flight"] : GROUND_MODES;
+
+  // Pairs to list, as "i-j" with i < j (index into unique).
+  const pairs = new Set<string>();
+  const addPair = (i: number, j: number) => {
+    if (i !== j) pairs.add(i < j ? `${i}-${j}` : `${j}-${i}`);
+  };
+  for (let j = 1; j < unique.length; j++) addPair(0, j);
+  for (let i = 1; i < unique.length; i++) {
+    const here = placeByName.get(unique[i]);
+    if (!here) continue;
+    unique
+      .map((name, j) => ({ j, place: placeByName.get(name) }))
+      .filter((o) => o.j !== 0 && o.j !== i && o.place)
+      .sort((x, y) => distanceKm(here, x.place!) - distanceKm(here, y.place!))
+      .slice(0, NEAREST_PLACES)
+      .forEach((o) => addPair(i, o.j));
+  }
+
   const routes: {
     from: string;
     to: string;
@@ -279,13 +342,14 @@ export function getTripContext(placeNames: string[], month: Month) {
     hoursMax: number;
     source: "timetable" | "estimate";
   }[] = [];
-  for (let i = 0; i < unique.length; i++) {
-    for (let j = i + 1; j < unique.length; j++) {
-      for (const mode of MODES) {
-        const time = getTravelTime(unique[i], unique[j], mode);
-        if (time.available) {
-          routes.push({ from: unique[i], to: unique[j], mode, ...time });
-        }
+  const sorted = [...pairs]
+    .map((key) => key.split("-").map(Number))
+    .sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+  for (const [i, j] of sorted) {
+    for (const mode of modes) {
+      const time = getTravelTime(unique[i], unique[j], mode);
+      if (time.available) {
+        routes.push({ from: unique[i], to: unique[j], mode, ...time });
       }
     }
   }

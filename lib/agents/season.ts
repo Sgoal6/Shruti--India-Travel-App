@@ -3,7 +3,7 @@ import "server-only";
 import { z } from "zod";
 import { MONTHS, type Month } from "@/lib/months";
 import { getMonthWeather, resolvePlaceName } from "@/lib/trip-data";
-import { MAX_DESTINATIONS, type TripRequest } from "@/lib/trip-schema";
+import type { TripRequest } from "@/lib/trip-schema";
 import {
   askGemini,
   describeTrip,
@@ -41,8 +41,7 @@ const SeasonReplySchema = z.object({
           .max(3)
           .describe("0–3 weather cautions for this group, e.g. slippery paths in rain; empty if none"),
       }),
-    )
-    .max(MAX_DESTINATIONS),
+    ),
 });
 
 export type SeasonAdvice = {

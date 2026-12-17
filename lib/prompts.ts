@@ -1,6 +1,10 @@
 import "server-only";
 
-import type { TripPlan, TripRequest } from "@/lib/trip-schema";
+import {
+  describeTransport,
+  type TripPlan,
+  type TripRequest,
+} from "@/lib/trip-schema";
 
 /** Weather for one place in the trip's month, from lib/trip-data.ts. */
 export type WeatherRow = {
@@ -39,7 +43,7 @@ export function buildChatSystemPrompt(
   const days = plan.days.map((day) => {
     const travel = day.travel.map(
       (leg) =>
-        `  - Travel: ${leg.from} → ${leg.to} by ${leg.mode === "road" ? "car" : leg.mode}, ${leg.hours} (${SOURCE_LABEL[leg.source]})`,
+        `  - Travel: ${leg.from} → ${leg.to} by ${leg.mode === "road" ? "car" : leg.mode}, ${leg.hours}${leg.mode === "flight" ? " door to door" : ""} (${SOURCE_LABEL[leg.source]})`,
     );
     return [
       `Day ${day.day}: ${day.title}`,
@@ -89,7 +93,7 @@ Places to visit: ${trip.destinations.join(", ")}
 Days: ${trip.days}
 Travellers: ${adults} adults, ${children} children, ${elders} elders (${people} in total)
 Month: ${trip.month}
-Getting around: ${trip.transport === "mix" ? "a mix of bus and train" : trip.transport}
+Getting around: ${describeTransport(trip.transport)}
 Food preference: ${trip.food}
 Interests: ${trip.interests.length > 0 ? trip.interests.join(", ") : "none given"}
 

@@ -34,7 +34,10 @@ export function TripPlan({ result }: { result: PlanResponse }) {
                       {modeIcon(leg.mode)} {leg.from} → {leg.to} by{" "}
                       {leg.mode === "road" ? "car" : leg.mode}
                       {" · "}
-                      <span className="font-medium">{leg.hours}</span>{" "}
+                      <span className="font-medium">
+                        {leg.hours}
+                        {leg.mode === "flight" && " door to door"}
+                      </span>{" "}
                       <span className={`text-xs ${SOURCE[leg.source].style}`}>
                         ({SOURCE[leg.source].label})
                       </span>
@@ -94,5 +97,5 @@ const SOURCE = {
 } as const;
 
 function modeIcon(mode: string) {
-  return mode === "train" ? "🚆" : mode === "bus" ? "🚌" : "🚗";
+  return mode === "train" ? "🚆" : mode === "bus" ? "🚌" : mode === "flight" ? "✈️" : "🚗";
 }

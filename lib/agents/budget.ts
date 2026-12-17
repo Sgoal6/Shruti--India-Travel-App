@@ -51,6 +51,7 @@ Rules:
 - All costs are rough estimates in Indian rupees (₹) for the whole group, as a low–high range, using typical prices for the month of travel.
 - Give 4–6 items, such as travel to and from the start city, local transport, stays, food, and entry tickets or activities. Don't add a total; the app works it out.
 - Choose train classes, stays and transport that fit the budget, and count every traveller (children and elders too).
+- If the traveller chose flights, list the flights as their own item (economy fares for every traveller, e.g. "Flights: Delhi → Kochi and back"), separate from trains, buses and taxis.
 - Never write a travel time.
 - If the budget looks too small, make the saving tips say clearly how to get closer to it.
 - If you are unsure of a price, give a wider range rather than a precise guess.`;

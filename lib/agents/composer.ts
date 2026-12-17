@@ -41,10 +41,21 @@ export type SpecialistAdvice = {
 /** Thrown when the composer's plan doesn't have the number of days asked for. */
 export class WrongDayCountError extends Error {
   name = "WrongDayCountError";
+  written: number;
+  asked: number;
+  constructor(written: number, asked: number) {
+    super(`The composer wrote ${written} days instead of ${asked}.`);
+    this.written = written;
+    this.asked = asked;
+  }
 }
 
-/** The composer gets longer than the agents: it writes the whole plan. */
-export const COMPOSER_TIMEOUT_MS = 30_000;
+/**
+ * The composer gets longer than the agents: it writes the whole plan, and
+ * long trips take longer. Agents (20 s) plus composer stay within the
+ * route's 60 s.
+ */
+export const COMPOSER_TIMEOUT_MS = 38_000;
 const MAX_TIPS = 10; // the page accepts up to 10
 
 /** What the traveller sees when a specialist didn't answer. */
@@ -82,7 +93,7 @@ function seasonSection(trip: TripRequest, data: TripData, season?: SeasonAdvice)
 
 function logisticsSection(trip: TripRequest, data: TripData, logistics?: LogisticsPlan) {
   if (!logistics) {
-    return `LOGISTICS: no answer from the route specialist. Choose the journeys yourself (from, to and mode only) using this travel-time table; a mode that isn't listed isn't possible. If the start city is far away, the group travels overnight before Day 1 (put that journey in Day 1) and travels home after Day ${trip.days} (put that journey in Day ${trip.days}). Journeys longer than about 10 hours should be overnight.\n${routeLines(data)}`;
+    return `LOGISTICS: no answer from the route specialist. Choose the journeys yourself (from, to and mode only) using this travel-time table; a mode that isn't listed isn't possible. If the start city is far away, the group travels overnight before Day 1 (put that journey in Day 1) and travels home after Day ${trip.days} (put that journey in Day ${trip.days}). Journeys longer than about 10 hours should be overnight; flights never are.${trip.transport === "flight" ? " The traveller chose flights: fly the long journeys the table lists a flight for, and use train or road for short hops." : ""}\n${routeLines(data)}`;
   }
   const days = logistics.days.map((d) => {
     const travel = d.travel
@@ -146,7 +157,7 @@ ${cultureSection(trip, advice.culture)}`,
   });
 
   if (reply.days.length !== trip.days) {
-    throw new WrongDayCountError(`The composer wrote ${reply.days.length} days instead of ${trip.days}.`);
+    throw new WrongDayCountError(reply.days.length, trip.days);
   }
 
   // Say which parts are simpler, first, so they're never cut off.

@@ -186,7 +186,7 @@ The home page fades between 4 photos of India: houseboats and coconut palms on t
 - **To swap a photo:** find one on Wikimedia Commons with a free licence, download a ~1600 px wide copy into `public/backgrounds/`, and update its entry (file, size, description, photographer, licence, link) in `lib/backgrounds.ts`. The credits update automatically.
 - Don't use photos from Google Images or other sites unless you know you're allowed to: most photos online are copyrighted.
 
-## How the trip planner works (M1, M4)
+## How the trip planner works (M1, M4, M5)
 
 Fill in the form and press **🧭 Plan my trip**. The browser checks the form first, then sends it to your own server. Your browser never sees the key.
 
@@ -206,10 +206,12 @@ flowchart TD
 
 - **If a specialist fails** (an error, an odd reply, or more than 20 seconds), the plan still comes back: the composer does that part itself, and the first tip says which part is simpler this time. Only if the composer fails do you see an error and a "try again" message.
 - **The composer can't change the route or the budget:** code copies the logistics agent's journeys and the budget agent's items into the plan.
-- **Timing:** the specialists run together (up to 20 s each), then the composer (up to 30 s), within Vercel's 60-second limit.
+- **Timing:** the specialists run together (up to 20 s each), then the composer (up to 38 s), within Vercel's 60-second limit.
+- **No limit on days or places (M5).** Type any number of days and pick as many places as you like. A plan is always 5 Gemini calls, however long the trip. Very long trips (roughly 150 days or more) can be too much for one reply; then you see a friendly "try again, or plan fewer days" message. To keep the prompts short, each place lists journeys to its 5 nearest places in the trip, plus the start city.
+- **✈️ Flights (M5):** pick **Flights for long journeys** under "Getting around". The planner then flies the long journeys and goes by road or train for short hops; a place without an airport is reached from a nearby one (for example Alleppey → Kochi by car, then Kochi → Goa by flight). Flights are only possible between two places that both have an airport and are at least 300 km apart. Flight times are worked out from distance plus about 3 hours for getting to the airport, check-in and getting out, and shown as "door to door (estimated from distance)". Flights are their own item in the budget. No real schedules or fares: times and costs are estimates.
 
 - **Places:** type in the search boxes to pick from 187 cities and tourist places across India. Other names work too (Cochin, Bangalore, Trichy). Places that aren't in the list can't be picked.
-- **Travel times never come from the AI.** Gemini only chooses each journey (from, to, mode); code then adds the time from `data/india-travel-times.json` ("from timetable data") or estimates it from the distance ("estimated from distance"). If neither works, the plan says "check locally".
+- **Travel times never come from the AI.** Gemini only chooses each journey (from, to, mode: train, bus, car or flight); code then adds the time from `data/india-travel-times.json` ("from timetable data") or estimates it from the distance ("estimated from distance"). If neither works, the plan says "check locally".
 - **Seasons and weather** come from the place's climate region in `data/india-climate-regions.json`.
 - **Costs** are AI estimates from the budget agent, shown as ranges and labelled "Estimates". The total and the fits / tight / over verdict are worked out in code.
 - **Festivals** are named without dates and always say "check dates locally".

@@ -30,7 +30,8 @@ import {
 
 /**
  * Give Vercel enough time for a full plan: the four agents run together
- * (up to 20 s), then the composer (up to 30 s). Usually about 5–15 s.
+ * (up to 20 s), then the composer (up to 38 s). Usually about 5–25 s;
+ * long trips take longer.
  */
 export const maxDuration = 60;
 
@@ -93,7 +94,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     return Response.json(
-      { error: describePlanError(error) },
+      { error: describePlanError(error, trip.days) },
       { status: 502 },
     );
   }
@@ -176,16 +177,33 @@ function addTravelTimes(plan: Itinerary, startCity: string): TripPlan {
   };
 }
 
-/** A friendly message for anything that goes wrong when composing the plan. */
-function describePlanError(error: unknown) {
-  if (NoObjectGeneratedError.isInstance(error) || error instanceof WrongDayCountError) {
-    return "Gemini's reply didn't come back in the plan format. Please try again.";
+/**
+ * A friendly message for anything that goes wrong when composing the plan.
+ * There's no limit on days, so a very long trip can be too much for one
+ * reply: then the message suggests fewer days.
+ */
+function describePlanError(error: unknown, days: number) {
+  const longTrip = days > LONG_TRIP_DAYS;
+  if (error instanceof WrongDayCountError) {
+    return error.written < error.asked && longTrip
+      ? `Gemini only managed ${error.written} of the ${error.asked} days. Long trips are hard to plan in one go: try again, or plan fewer days.`
+      : "Gemini's reply didn't come back in the plan format. Please try again.";
+  }
+  if (NoObjectGeneratedError.isInstance(error)) {
+    return longTrip
+      ? "This trip is too long to plan in one go. Try again, or plan fewer days."
+      : "Gemini's reply didn't come back in the plan format. Please try again.";
   }
   if (
     error instanceof Error &&
     (error.name === "TimeoutError" || error.name === "AbortError")
   ) {
-    return "The planner took too long to answer. Please try again.";
+    return longTrip
+      ? "This trip is too long to plan in one go: the planner ran out of time. Try again, or plan fewer days."
+      : "The planner took too long to answer. Please try again.";
   }
   return describeGeminiError(error);
 }
+
+/** Past this many days, a failed plan suggests planning fewer days. Not a limit. */
+const LONG_TRIP_DAYS = 14;

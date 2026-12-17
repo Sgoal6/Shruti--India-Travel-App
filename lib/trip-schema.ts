@@ -6,7 +6,7 @@ import { MONTHS } from "@/lib/months";
  * POST /api/plan (server). No secrets here: browser code imports this file.
  */
 
-export const TRANSPORT_OPTIONS = ["bus", "train", "mix"] as const;
+export const TRANSPORT_OPTIONS = ["bus", "train", "mix", "flight"] as const;
 export const FOOD_OPTIONS = ["vegetarian", "non-vegetarian", "any"] as const;
 export const INTERESTS = [
   "nature",
@@ -17,8 +17,18 @@ export const INTERESTS = [
   "adventure",
 ] as const;
 
-export const MAX_DAYS = 10;
-export const MAX_DESTINATIONS = 4;
+/** The traveller's "Getting around" choice, in words for the prompts. */
+export function describeTransport(transport: (typeof TRANSPORT_OPTIONS)[number]): string {
+  if (transport === "mix") return "a mix of bus and train";
+  if (transport === "flight") {
+    return "flights for long journeys between places that both have an airport; train or road for short hops and places without an airport";
+  }
+  return `${transport} where possible`;
+}
+
+/** Ways a journey can be made; "road" is a hired car or taxi. */
+export const TRAVEL_MODES = ["train", "bus", "road", "flight"] as const;
+
 const MAX_TRAVELLERS = 20;
 
 const count = (label: string) =>
@@ -46,15 +56,13 @@ export function tripRequestSchema(placeNames: readonly string[]) {
           error: "Pick at least one place to visit",
         })
         .min(1, "Pick at least one place to visit")
-        .max(MAX_DESTINATIONS, `Pick up to ${MAX_DESTINATIONS} places`)
         .refine((list) => new Set(list).size === list.length, {
           message: "Each place can be picked only once",
         }),
       days: z.coerce
-        .number({ error: `Enter the number of days (1–${MAX_DAYS})` })
+        .number({ error: "Enter the number of days" })
         .int("Enter a whole number of days")
-        .min(1, `Enter the number of days (1–${MAX_DAYS})`)
-        .max(MAX_DAYS, `Plans can be up to ${MAX_DAYS} days`),
+        .min(1, "Enter the number of days (at least 1)"),
       travellers: z
         .object(
           {
@@ -72,7 +80,7 @@ export function tripRequestSchema(placeNames: readonly string[]) {
         }),
       month: z.enum(MONTHS, { error: "Pick the month you'll travel" }),
       transport: z.enum(TRANSPORT_OPTIONS, {
-        error: "Pick bus, train or a mix",
+        error: "Pick how you'd like to get around",
       }),
       budgetInr: z.coerce
         .number({ error: "Enter your total budget in ₹" })
@@ -116,7 +124,7 @@ const TravelLegSchema = z.object({
     .string()
     .describe("Where this journey ends (e.g. the start city on the way home). Exact place name from the travel-time table"),
   mode: z
-    .enum(["train", "bus", "road"])
+    .enum(TRAVEL_MODES)
     .describe("A mode the travel-time table lists as possible for this journey"),
   // No travel time here on purpose: code adds it from data/*.json.
 });
@@ -167,7 +175,7 @@ const list = <T extends z.ZodType>(item: T, max: number) => z.array(item).max(ma
 const TimedTravelLegSchema = z.object({
   from: text(80),
   to: text(80),
-  mode: z.enum(["train", "bus", "road"]),
+  mode: z.enum(TRAVEL_MODES),
   /** e.g. "4–5 h", or "check locally" when there's no data */
   hours: text(40),
   /** Where the time came from; "none" when it couldn't be worked out. */
@@ -175,16 +183,16 @@ const TimedTravelLegSchema = z.object({
 });
 
 export const TimedTripPlanSchema = z.object({
-  days: list(
+  // No limit on the number of days; the chat checks it against the trip.
+  days: z.array(
     z.object({
-      day: z.number().int().min(1).max(MAX_DAYS + 2),
+      day: z.number().int().min(1),
       title: text(200),
       travel: list(TimedTravelLegSchema, 6),
       activities: list(text(300), 10),
       food: list(text(200), 10),
       stay: text(200),
     }),
-    MAX_DAYS + 2,
   ).min(1),
   budget: list(
     z.object({
@@ -240,5 +248,11 @@ export function chatRequestSchema(placeNames: readonly string[]) {
       .max(MAX_CHAT_MESSAGES, CHAT_FULL_MESSAGE),
     trip: tripRequestSchema(placeNames),
     plan: TimedTripPlanSchema,
+  })
+  // No fixed limit on days: the plan can't be longer than the trip itself
+  // (plus a travel day either side).
+  .refine(({ trip, plan }) => plan.days.length <= trip.days + 2, {
+    message: "The plan doesn't match the trip. Plan the trip again.",
+    path: ["plan"],
   });
 }

@@ -5,7 +5,7 @@ import { Output, generateText } from "ai";
 import type { z } from "zod";
 import { GEMINI_MODEL } from "@/lib/model";
 import { getTripContext } from "@/lib/trip-data";
-import type { TripRequest } from "@/lib/trip-schema";
+import { describeTransport, type TripRequest } from "@/lib/trip-schema";
 
 /**
  * What every planner agent shares: the trip details, the matching rows from
@@ -20,7 +20,9 @@ export const AGENT_TIMEOUT_MS = 20_000;
 export type TripData = ReturnType<typeof getTripContext>;
 
 export function getTripData(trip: TripRequest): TripData {
-  return getTripContext([trip.startCity, ...trip.destinations], trip.month);
+  return getTripContext([trip.startCity, ...trip.destinations], trip.month, {
+    flights: trip.transport === "flight",
+  });
 }
 
 /** The trip details, written the same way for every agent. */
@@ -32,7 +34,7 @@ export function describeTrip(trip: TripRequest): string {
 - Days: ${trip.days}
 - Travellers: ${adults} adults, ${children} children, ${elders} elders (${adults + children + elders} in total)
 - Month: ${trip.month}
-- Getting around: ${trip.transport === "mix" ? "a mix of bus and train" : `${trip.transport} where possible`}
+- Getting around: ${describeTransport(trip.transport)}
 - Total budget: ₹${trip.budgetInr.toLocaleString("en-IN")} for the whole group
 - Food preference: ${trip.food}
 - Interests: ${trip.interests.length > 0 ? trip.interests.join(", ") : "none given"}`;
